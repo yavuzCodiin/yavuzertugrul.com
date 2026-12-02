@@ -113,6 +113,60 @@
 }
 .prose a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
 .prose blockquote { margin: 1.5em 0; padding-left: 1.5em; border-left: 2px solid currentColor; }
+// Callout: a blockquote with `{: .callout}` on the line under it (a kramdown IAL). A filled
+// panel like the code blocks' instead of the rule at the left. `data-icon="💡"` in the same
+// braces hangs that emoji in a column of its own; `.callout--blue` (--green, --yellow, --red,
+// --purple) tints the panel. What is inside is ordinary markdown.
+.prose blockquote.callout {
+  --callout-y: 14px; --callout-x: 18px;
+  position: relative;
+  margin: 1.4em 0; padding: var(--callout-y) var(--callout-x);
+  border-left: 0;
+  background: var(--color-neutral-200);
+}
+.prose blockquote.callout--blue { background: var(--callout-blue); }
+.prose blockquote.callout--green { background: var(--callout-green); }
+.prose blockquote.callout--yellow { background: var(--callout-yellow); }
+.prose blockquote.callout--red { background: var(--callout-red); }
+.prose blockquote.callout--purple { background: var(--callout-purple); }
+.prose blockquote.callout[data-icon]:not([data-icon=""]) { padding-left: calc(var(--callout-x) + 1.75em); }
+.prose blockquote.callout[data-icon]:not([data-icon=""])::before {
+  content: attr(data-icon);
+  content: #{'attr(data-icon) / ""'};          // decorative: the words carry the meaning
+  position: absolute; left: var(--callout-x); top: var(--callout-y);
+  width: 1.25em; text-align: center; line-height: 1.5;
+}
+.prose blockquote.callout > :first-child { margin-top: 0; }
+.prose blockquote.callout > :last-child { margin-bottom: 0; }
+// Code in a panel is a shade of what is behind it, not a second neutral panel.
+.prose .callout :not(pre) > code, .prose .callout div.highlighter-rouge { background: #{$ink-07}; }
+// Toggle: `<details markdown="1">` whose first line is `<summary markdown="span">…</summary>`.
+// It opens with no script. Its mark stands where a list marker stands, and what opens keeps
+// to the summary's text edge, as a list item's lines do.
+.prose details { margin: 1em 0; padding-left: 1.3em; }
+.prose details > summary {
+  display: block; list-style: none;
+  position: relative; margin-left: -1.3em; padding-left: 1.3em;
+  cursor: pointer;
+}
+.prose details > summary::-webkit-details-marker { display: none; }
+// The mark is a chevron drawn like the site's Lucide icons (2px stroke): it points at the text,
+// and down once open.
+.prose details > summary::before {
+  content: "";
+  position: absolute; left: .3em; top: .55em;
+  width: .42em; height: .42em;
+  border: solid currentColor; border-width: 0 2px 2px 0;
+  color: #{$ink-60};
+  transform: rotate(-45deg);
+}
+.prose details[open] > summary::before { transform: translate(.05em, -.08em) rotate(45deg); }
+.prose details > summary:hover::before { color: var(--color-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .prose details > summary::before { transition: transform .15s ease, color .15s ease; }
+}
+.prose details[open] > summary { margin-bottom: .5em; }
+.prose details > :last-child { margin-bottom: 0; }
 .prose figure, .prose img, .prose .highlight, .prose div.highlighter-rouge,
 .prose pre, .prose > div { max-width: 100%; }
 .prose figure { margin: 1.4em 0; }
@@ -849,4 +903,5 @@ html[data-theme="paper"] .horizon__glow { opacity: .7; }
   .home__intro, .page-intro { font-size: 17px; }
   .prose pre, .prose pre code, .prose .highlight, .prose .highlight code { font-size: 13px; }
   .prose > pre, .prose div.highlighter-rouge { padding: 12px 14px; }
+  .prose blockquote.callout { --callout-y: 12px; --callout-x: 14px; }
 }

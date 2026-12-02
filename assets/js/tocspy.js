@@ -12,7 +12,9 @@
   var targets = document.querySelectorAll('[data-toc-target]');
   if (!body || !targets.length) return;
 
-  var headings = Array.prototype.slice.call(body.querySelectorAll('h2[id], h3[id]'));
+  // headings inside a toggle (<details>) stay out of the contents: they are hidden until it opens
+  var headings = Array.prototype.slice.call(body.querySelectorAll('h2[id], h3[id]'))
+    .filter(function (h) { return !h.closest('details'); });
   if (!headings.length) {
     Array.prototype.forEach.call(targets, function (t) {
       var block = t.closest('.rail__block') || t.closest('.toc-mobile');

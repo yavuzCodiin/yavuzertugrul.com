@@ -123,6 +123,16 @@
   --type-thought-fg: var(--topic-mind-fg);
   --type-art-bg: var(--topic-ai-bg);
   --type-art-fg: var(--topic-ai-fg);
+
+  // ── Callout tints, oklch ──────────────────────────────────────────────────
+  // Behind a blockquote marked `{: .callout .callout--blue}` and the like. One
+  // lightness/chroma for every tone, as with the topic tags, but quieter: these
+  // lie behind running text (the text on each is 9.9:1 or more, 16:1 on paper).
+  --callout-blue: #{"oklch(0.25 0.035 250)"};
+  --callout-green: #{"oklch(0.25 0.035 150)"};
+  --callout-yellow: #{"oklch(0.25 0.035 85)"};
+  --callout-red: #{"oklch(0.25 0.035 30)"};
+  --callout-purple: #{"oklch(0.25 0.035 310)"};
 }
 
 html[data-theme="paper"] {
@@ -188,6 +198,12 @@ html[data-theme="paper"] {
   --topic-notes-fg: #{"oklch(0.42 0.03 60)"};
   --type-post-bg: #{"oklch(0.93 0.06 30)"};
   --type-post-fg: #{"oklch(0.42 0.14 30)"};
+
+  --callout-blue: #{"oklch(0.95 0.03 250)"};
+  --callout-green: #{"oklch(0.95 0.03 150)"};
+  --callout-yellow: #{"oklch(0.95 0.03 85)"};
+  --callout-red: #{"oklch(0.95 0.03 30)"};
+  --callout-purple: #{"oklch(0.95 0.03 310)"};
 }
 
 // Text tints used all over the prototypes.
