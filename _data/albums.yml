@@ -15,8 +15,9 @@
       description: >-
         Each album gets a short description like this — where it was shot, what
         defines it — so the page carries context, not just a grid.
-      placeholder_note: Photos are stand-ins — the real album goes here.
       frames:
+        - src: /images/ggallery/photography/album-01/smiski-working.jpg
+          year: "2026"
         - src: /images/ggallery/photography.webp
           year: "2024"
         - src: /images/visual_thoughts/sacred.jpg
