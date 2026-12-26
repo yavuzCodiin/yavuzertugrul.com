@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Yavuz Ertuğrul</title>
+  <subtitle>Everything — long posts and short notes.</subtitle>
+  <link href="https://yavuzertugrul.com/atom.xml" rel="self"/>
+  <link href="https://yavuzertugrul.com/"/>
+  <updated>2026-12-26T00:00:00+00:00</updated>
+  <id>https://yavuzertugrul.com/</id>
+  <author>
+    <name>Yavuz Ertuğrul</name>
+  </author>
+  <entry>
+    <title>Slop is over</title>
+    <link href="https://yavuzertugrul.com/slop-is-over"/>
+    <updated>2026-12-26T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/slop-is-over</id>
+    <content type="html"></content>
+  </entry>
+  <entry>
+    <title>Internet Problem</title>
+    <link href="https://yavuzertugrul.com/internet-problem"/>
+    <updated>2025-03-23T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/internet-problem</id>
+    <content type="html">I have been having problems with my internet for a long time, I was forced to use 8 Mbps ADSL due to my location and I could not even request to switch to fibre, so I switched to hypernet, they gave 24 Mbps, but since my room was too far from the modem, I was getting 5-6 Mbps, let alone 24 Mbps, I researched the reason a lot and found the solution in setting up an external mesh network inside the house and after setting it up, I went up to about 21-22 Mbps, the technology is really very good, this is the exact same product I shared in the picture, I recommend Mercusys, a sub-brand of the TP...</content>
+  </entry>
+  <entry>
+    <title>Sacred</title>
+    <link href="https://yavuzertugrul.com/sacred"/>
+    <updated>2025-03-22T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/sacred</id>
+    <content type="html">It is not the place itself that is sacred or special to someone, but rather what happens there, how secret and sacred those events are. For example, a bedroom might hold significance for someone who is not married, but would it be sacred if nothing has happened or will happen there? Similarly, how sacred is what occurs in a house without the presence of those who have lived there or the memories tied to it?</content>
+  </entry>
+  <entry>
+    <title>Direction</title>
+    <link href="https://yavuzertugrul.com/direction"/>
+    <updated>2025-03-18T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/direction</id>
+    <content type="html">Sometimes not going in the direction you want takes you in the direction you need.</content>
+  </entry>
+  <entry>
+    <title>Phases</title>
+    <link href="https://yavuzertugrul.com/phases"/>
+    <updated>2025-03-13T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/phases</id>
+    <content type="html"></content>
+  </entry>
+  <entry>
+    <title>Psoriasis</title>
+    <link href="https://yavuzertugrul.com/psoriasis"/>
+    <updated>2025-03-03T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/psoriasis</id>
+    <content type="html">Today I went to the doctor and found out that I had psoriasis, this is the point where stress and boredom brought me, let this be a turning point for me and I will pay attention as much as I can from now on, it will be a tiring process, but I have no doubt that I will get rid of it.</content>
+  </entry>
+  <entry>
+    <title>AI</title>
+    <link href="https://yavuzertugrul.com/ai"/>
+    <updated>2025-02-20T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/ai</id>
+    <content type="html">I’ve been experimenting with and testing AI for a long time. Since the early days when it became available to consumers, I’ve been trying to integrate it into my life. I’m not limited to a single AI. I’ve spent time testing various models, including smaller ones locally. From ChatGPT to Perplexity, I’ve tried almost all of them: DeepSeek, Gemini, Claude, and more. At different times, they outperform each other or specialize in specific areas. For instance, I use Gemini for deep research, Claude for coding, and Perplexity for browsing the internet. If I could find one AI that handles all the...</content>
+  </entry>
+  <entry>
+    <title>Unknown</title>
+    <link href="https://yavuzertugrul.com/unknown"/>
+    <updated>2025-02-15T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/unknown</id>
+    <content type="html">Everything that you fear, that you think you cannot know, becomes easier and clearer when the time comes. Those who create something for the first time, find it for the first time or build a system are the ones who have the most difficulty, but there is no need to reinvent the wheel, but we can make better things by using it, shaping it according to our needs. Spotify &amp;gt; Apple Music: I used YouTube Music for a while via YouTube Premium, but at some point I realized that I didn’t want to pay for YouTube, so I canceled the subscription, I had either Apple Music or Spotify, Apple Music gave ...</content>
+  </entry>
+  <entry>
+    <title>Purpose</title>
+    <link href="https://yavuzertugrul.com/purpose"/>
+    <updated>2025-02-13T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/purpose</id>
+    <content type="html">You need to find an ultimate goal, you need to find a cause to work day and night for, whether it is for your family to prosper, whether it is to change the future.</content>
+  </entry>
+  <entry>
+    <title>RL over Human</title>
+    <link href="https://yavuzertugrul.com/rl-over-human"/>
+    <updated>2025-01-25T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/rl-over-human</id>
+    <content type="html">Artificial intelligence that learns from humans will be blocked at some point, but artificial intelligence that learns on its own, I think this is the future, DeepSeek is a good example of this.</content>
+  </entry>
+  <entry>
+    <title>The Search</title>
+    <link href="https://yavuzertugrul.com/the-search"/>
+    <updated>2025-01-22T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/the-search</id>
+    <content type="html">Not all seekers find, but those who find are seekers.</content>
+  </entry>
+  <entry>
+    <title>Some Notes</title>
+    <link href="https://yavuzertugrul.com/some-notes"/>
+    <updated>2025-01-22T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/some-notes</id>
+    <content type="html">I need to filter out the fight, noise, tension, I need to stop and calmly make rational decisions, there is no need to worry, if something is not going the way I want, I will first try to fix it, if it does not change, I should apply my own solution or alternative way. Today I bought a lunch box, I have wanted this for a long time because I did not want to eat unhealthy or the same things all the time, now I can take food from home. Apart from these, I helped someone’s mourning process today, as I myself lost a person I valued very much about 2 years ago and went through similar processes, ...</content>
+  </entry>
+  <entry>
+    <title>Getting Started with Lidar — Step-by-Step Setup for Velodyne VLP-16 with ROS2 on Nvidia Jetson Orin NX</title>
+    <link href="https://yavuzertugrul.com/Lidar_part_1"/>
+    <updated>2025-01-16T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/Lidar_part_1</id>
+    <category term="Robotics"/>
+    <category term="ROS2"/>
+    <category term="Lidar"/>
+    <content type="html">What is Lidar? Remote sensing technology which uses laser light to measure distances to objects and surfaces. It is simply emitting laser pulses which bounce off objects and return to the sensor. It looks similar, doesn’t it? Radar also emits signals bouncing from objects but it uses radio waves, both of them use the TOF idea (Time of Flight) of the signal and the change in frequency (Doppler shift) to calculate distance, speed, and direction of the object. However, there are key differences: Resolution: Lidar has a higher resolution and can provide more detailed information about the envir...</content>
+  </entry>
+  <entry>
+    <title>Who Is Really Free?</title>
+    <link href="https://yavuzertugrul.com/who-is-really-free"/>
+    <updated>2024-12-02T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/who-is-really-free</id>
+    <content type="html">A thought visits me often: are we really free? Sometimes, yes. Sometimes, no. If we have all the money but no time, are we truly free? If we live in a place that doesn’t feel like home, that doesn’t embrace us, is that freedom? We are free when we are with our loved ones, when we laugh, when we travel without limits. Yes, freedom has its cost, but it doesn’t have to be your entire life! True freedom is working where you love, doing what you’re passionate about, and surrounding yourself with good people. That’s when you’re truly free.</content>
+  </entry>
+  <entry>
+    <title>Some Recommendations</title>
+    <link href="https://yavuzertugrul.com/some-recommendations"/>
+    <updated>2024-12-02T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/some-recommendations</id>
+    <content type="html">Wild World Lady D’Arbanville Shape of My Heart The House of the Rising Sun The Sound of Silence Take Me Home, Country Roads Sultans Of Swing Dust in the Wind Have You Ever Seen The Rain Losing My Religion</content>
+  </entry>
+  <entry>
+    <title>75360</title>
+    <link href="https://yavuzertugrul.com/75360"/>
+    <updated>2024-11-29T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/75360</id>
+    <content type="html">It was fun to make, finally I have Yoda and R2-D2.</content>
+  </entry>
+  <entry>
+    <title>75333</title>
+    <link href="https://yavuzertugrul.com/75333"/>
+    <updated>2024-11-23T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/75333</id>
+    <content type="html">I remember the scene where Obi-Wan arrives at the clone factory and sees Boba and Jango Fett. It’s one of the scenes that stuck with me.</content>
+  </entry>
+  <entry>
+    <title>PlayStation 30th Anniversary</title>
+    <link href="https://yavuzertugrul.com/ps30"/>
+    <updated>2024-11-21T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/ps30</id>
+    <content type="html">Playing games is more than just a hobby for me; it’s a passion that goes beyond mere entertainment. It’s an escape, a challenge, and sometimes even a way to connect with others. Gaming allows me to immerse myself in new worlds, solve complex problems, and experience stories in a way no other medium can offer. It’s not just about passing time; it’s about the thrill of competition, the joy of exploration, and the satisfaction of achieving something meaningful. For me, gaming is a blend of creativity, strategy, and emotion—a true part of who I am. I always wanted a PlayStation as a child, but ...</content>
+  </entry>
+  <entry>
+    <title>Mobile Setup Upgrade</title>
+    <link href="https://yavuzertugrul.com/mobile-setup-upgrade"/>
+    <updated>2024-10-20T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/mobile-setup-upgrade</id>
+    <content type="html">In the early 2010s, I had the chance to get an iPad. Back then, mobile phones were still pretty basic, and the iPad’s larger screen felt like a game changer. I thought it could serve as a portable workspace, so I bought the LTE version along with a SIM card, which made it easy to use anywhere I went. By 2018, I wanted to move away from using traditional pen and paper and instead use a more streamlined, digital approach for taking notes. My goal was to bring together all my scattered class notes and replace heavy textbooks with one portable device. The iPad, paired with an Apple Pencil, seem...</content>
+  </entry>
+  <entry>
+    <title>After Storm</title>
+    <link href="https://yavuzertugrul.com/after-storm"/>
+    <updated>2024-10-20T00:00:00+00:00</updated>
+    <id>https://yavuzertugrul.com/after-storm</id>
+    <content type="html">After enduring the relentless storm that had ripped his crew away, leaving him battered and grief-stricken, the captain sought refuge in a peaceful harbor. The howling winds and towering waves had tested not just his ship, but his very spirit, leaving scars that ran deep. The safety and tranquility of this place tempted him to stay, to avoid the treacherous seas that had taken his crew, shattered his hopes, and left him with profound losses. However, he understood that a ship left at anchor for too long would succumb to rust and decay, its timbers weakening as its purpose withered away. The...</content>
+  </entry>
+</feed>

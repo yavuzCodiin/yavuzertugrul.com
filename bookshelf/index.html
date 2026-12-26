@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wl07UHFUFfMehNASLHZYOeXtFsw5ZflOIornC+bD7JY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Bookshelf — Yavuz Ertuğrul</title>
+<meta name="description" content="Thousands books to read, thousands lives to live — welcome to my library.">
+<link rel="canonical" href="https://yavuzertugrul.com/bookshelf/">
+<meta property="og:site_name" content="Yavuz Ertuğrul">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Bookshelf">
+<meta property="og:description" content="Thousands books to read, thousands lives to live — welcome to my library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yavuzertugrul.com/bookshelf/">
+<meta property="og:image" content="https://yavuzertugrul.com/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yavuz Ertuğrul — Robotics · AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#151817">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Tugla.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css?v=8f29b4c5">
+<script src="/assets/js/first.js?v=8f29b4c5"></script>
+<link rel="alternate" type="application/atom+xml" title="Yavuz Ertuğrul" href="/atom.xml">
+<script src="/assets/js/site.js?v=8f29b4c5" defer></script>
+<script src="/assets/js/booknote.js?v=8f29b4c5" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"href_matches":"/images/*"}},{"not":{"selector_matches":"[rel~=noopener]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="room c-purple">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-moon" viewBox="0 0 12 12"><path fill="#ecebe4" d="M4 0h4v1h-4zM2 1h4v1h-4zM1 2h4v1h-4zM1 3h3v1h-3zM0 4h4v1h-4zM0 5h4v1h-4zM0 6h4v1h-4zM0 7h4v1h-4zM11 7h1v1h-1zM1 8h4v1h-4zM10 8h2v1h-2zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z"/><path fill="#b4b8b1" d="M6 0h2v1h-2zM5 1h1v1h-1zM4 2h1v1h-1zM0 7h1v1h-1zM11 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h2v1h-2zM8 10h2v1h-2zM4 11h4v1h-4z"/><path fill="#b4b8b1" d="M2 5h1v1H2zM4 9h1v1H4z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 12 12"><path fill="#ffc72c" d="M5 0h2v1h-2zM1 1h1v1h-1zM5 1h2v1h-2zM10 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM4 3h4v1h-4zM3 4h6v1h-6zM0 5h2v1h-2zM3 5h6v1h-6zM10 5h2v1h-2zM0 6h2v1h-2zM3 6h6v1h-6zM10 6h2v1h-2zM3 7h6v1h-6zM4 8h4v1h-4zM2 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM5 10h2v1h-2zM10 10h1v1h-1zM5 11h2v1h-2z"/><path fill="#ff7a2f" d="M1 1h1v1h-1zM5 1h2v1h-2zM10 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM0 6h2v1h-2zM10 6h2v1h-2zM3 7h1v1h-1zM8 7h1v1h-1zM4 8h4v1h-4zM2 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM5 11h2v1h-2z"/></symbol>
+</svg>
+<svg class="parts" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<g id="k2"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM.3.3h19.4v11.4H.3z"/><path class="l" d="M.3.3h19.4v1.5H.3z"/><path class="s" d="M.3 9.9h19.4v1.8H.3zM18.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4z"/></g>
+<g id="k3"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM22.2-2h5.6v2h-5.6zM.3.3h29.4v11.4H.3z"/><path class="l" d="M.3.3h29.4v1.5H.3z"/><path class="s" d="M.3 9.9h29.4v1.8H.3zM28.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4zM26.4-2h1.4v2h-1.4z"/></g>
+<g id="k4"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM22.2-2h5.6v2h-5.6zM32.2-2h5.6v2h-5.6zM.3.3h39.4v11.4H.3z"/><path class="l" d="M.3.3h39.4v1.5H.3z"/><path class="s" d="M.3 9.9h39.4v1.8H.3zM38.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4zM26.4-2h1.4v2h-1.4zM36.4-2h1.4v2h-1.4z"/></g>
+<g id="eye"><circle r="5.6" class="w"/><circle r="2.7" class="p" cx=".6"/><circle r="1" cx="1.7" cy="-1.3" class="w"/></g>
+<g id="b0"><path class="g" d="M36 101h28v7H36z"/><rect class="k" x="19" y="98" width="19" height="20" rx="4"/><rect class="k" x="62" y="98" width="19" height="20" rx="4"/><path class="s" d="M19 103h19v2H19zM19 109h19v2H19zM62 103h19v2H62zM62 109h19v2H62z"/><path class="l" d="M22 98h13v1.4H22zM65 98h13v1.4H65z"/></g>
+<g id="b1"><path class="g" d="M28 103h44v6H28z"/><rect class="k" x="16" y="94" width="13" height="24" rx="5"/><rect class="k" x="71" y="94" width="13" height="24" rx="5"/><path class="s" d="M20 94h2v24h-2zM75 94h2v24h-2z"/><path fill="var(--d)" d="M29 102h3v8h-3zM68 102h3v8h-3z"/></g>
+<g id="b2"><path class="g" d="M36 98h9v13h-9zM55 98h9v13h-9z"/><path class="s" d="M43 98h2v13h-2zM62 98h2v13h-2z"/><path fill="var(--d)" d="M29 110h18v8H29zM53 110h18v8H53z"/><path class="l" d="M29 110h18v1.5H29zM53 110h18v1.5H53z"/><path class="s" d="M29 116h18v2H29zM53 116h18v2H53z"/></g>
+<g id="b3"><path class="k" d="M34 98h32l-6 8H40z"/><circle cx="50" cy="107" r="11" fill="var(--d)"/><path class="l" d="M42 101.500a11 11 0 0 1 10-5l-.5 2a10 10 0 0 0-8 4z"/><path class="s" d="M60.500 104a11 11 0 0 1-19 10 13 13 0 0 0 19-10z"/><path class="k" d="M36 98h28v3H36z"/></g>
+<g id="b4"><path fill="none" stroke="var(--g)" stroke-width="3" stroke-linejoin="round" d="M42 98l16 3.500-16 3.500 16 3.500-16 3.500h16"/><path class="k" d="M34 112h32l3 6H31z"/><path class="l" d="M34 112h32l.6 1.300H33.400z"/></g>
+<g id="b5"><path class="k" d="M27 98h46l7 11H20z"/><path class="l" d="M27 98h46l.8 1.400H26.200z"/><circle cx="29" cy="112.500" r="5.500" class="g"/><circle cx="50" cy="112.500" r="5.500" class="g"/><circle cx="71" cy="112.500" r="5.500" class="g"/><circle cx="29" cy="112.500" r="2" class="k"/><circle cx="50" cy="112.500" r="2" class="k"/><circle cx="71" cy="112.500" r="2" class="k"/></g>
+<g id="d1"><rect x="-12" y="-7" width="24" height="14" rx="1.500" class="p"/><path fill="none" stroke="#a6d62f" stroke-width="2" stroke-linecap="square" d="M-7.500-3l3 3-3 3M0 3.200h6"/></g>
+<g id="d2"><circle r="7.500" class="k"/><circle r="5" class="p"/><circle r="2.600" fill="#45b8ff"/><circle r="1.100" cx="-1.500" cy="-1.700" class="w"/></g>
+<g id="d3"><path class="w" d="M-9 5a9 9 0 0 1 18 0z"/><path fill="none" stroke="#14110f" stroke-width="1.600" stroke-linecap="round" d="M0 4l4.500-5"/><path class="k" d="M-10 5h20v2h-20z"/></g>
+<g id="d4"><path class="s" d="M-10-5h20v2.200h-20zM-10-1h20v2.200h-20zM-10 3h20v2.200h-20z"/></g>
+<g id="d5"><circle cx="-5" r="3.200" fill="var(--d)"/><circle cx="5" r="3.200" class="w"/><path class="s" d="M-8.200 0a3.200 3.200 0 0 0 6.400 0zM1.800 0a3.200 3.200 0 0 0 6.400 0z"/></g>
+<g id="hand"><path fill="none" stroke="var(--k)" stroke-width="3.200" stroke-linecap="round" d="M-4.500 7.500a5.400 5.400 0 1 1 9 0"/></g>
+<g id="a0"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l7 9v8"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><use href="#hand" x="81" y="21"/></g>
+<g id="a1"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l9-8v-7"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><g transform="translate(83 -19) rotate(180)"><use href="#hand"/></g></g>
+<g id="a2"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l8 6"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><g fill="var(--d)"><use href="#k2" x="76" y="-9"/></g><path fill="none" stroke="var(--k)" stroke-width="3.200" stroke-linecap="round" d="M80 5.500h11"/></g>
+<g id="a3"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-8 6 3 8M74 0l7 9v8"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="21" y="19"/><path class="g" d="M79.500 22h4v16h-4zM77 36h9v5l-3 3v-4h-3v4l-3-3z"/><path class="s" d="M82 22h1.500v14H82z"/><use href="#hand" x="81" y="21"/></g>
+<g id="a4"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M27 2h-6M73 2h6"/><circle cx="19" cy="2" r="4" fill="var(--d)"/><circle cx="81" cy="2" r="4" fill="var(--d)"/></g>
+<g id="h0"><path class="k" d="M43-4h14v4H43z"/><g transform="translate(30 -16)"><use href="#k4"/></g><g transform="translate(30 -28)"><use href="#k4"/></g><use class="eye" href="#eye" x="41" y="-16"/><use class="eye" href="#eye" x="59" y="-16"/></g>
+<g id="h1"><path class="k" d="M43-4h14v4H43z"/><g transform="translate(35 -16)"><use href="#k3"/></g><g transform="translate(35 -28)"><use href="#k3"/></g><rect x="33" y="-21" width="34" height="9" rx="2" class="p"/><g class="eye"><rect x="38" y="-18.500" width="8" height="4" rx="1" fill="#45b8ff"/><rect x="54" y="-18.500" width="8" height="4" rx="1" fill="#45b8ff"/></g></g>
+<g id="h2"><path class="k" d="M43-4h14v4H43z"/><path fill="var(--c)" d="M29-4a21 21 0 0 1 42 0z"/><path class="l" d="M34.500-15A21 21 0 0 1 50-25v1.700A19 19 0 0 0 36-14z"/><path class="s" d="M29-6h42v2H29zM62-21a21 21 0 0 1 9 15h-3a21 21 0 0 0-8-16z"/><circle cx="50" cy="-13" r="8" class="k"/><use class="eye" href="#eye" x="50" y="-13"/><path fill="var(--c)" d="M47-27h6v2.500h-6z"/></g>
+<g id="h3"><path class="k" d="M46-9h8v9h-8z"/><path class="g" d="M36-11h28v4H36z"/><rect x="27" y="-26" width="22" height="17" rx="2.500" fill="var(--c)"/><rect x="51" y="-26" width="22" height="17" rx="2.500" fill="var(--c)"/><path class="l" d="M29-26h18v1.500H29zM53-26h18v1.500H53z"/><path class="s" d="M29-11h18v2H29zM53-11h18v2H53z"/><circle cx="38" cy="-17.500" r="6.800" class="k"/><circle cx="62" cy="-17.500" r="6.800" class="k"/><use class="eye" href="#eye" x="38" y="-17.500"/><use class="eye" href="#eye" x="62" y="-17.500"/></g>
+<g id="h4"><path class="k" d="M43-4h14v4H43z"/><rect x="26" y="-34" width="48" height="30" rx="4" fill="var(--c)"/><path class="l" d="M29-34h42v1.600H29z"/><path class="s" d="M29-6h42v2H29z"/><rect x="31" y="-29.500" width="38" height="21" rx="2.500" class="p"/><g class="eye" fill="none" stroke="#a6d62f" stroke-width="2.600" stroke-linecap="round"><path d="M42-23v3.500M58-23v3.500M43-14.500q7 4.500 14 0"/></g></g>
+<g id="h5"><path class="k" d="M44-4h12v4H44z"/><g transform="translate(40 -16)"><use href="#k2"/></g><g fill="var(--d)" transform="translate(40 -28)"><use href="#k2"/></g><g transform="translate(40 -40)"><use href="#k2"/></g><rect x="38" y="-23" width="24" height="15" rx="7.500" class="k"/><use class="eye" href="#eye" x="50" y="-15.500"/></g>
+<g id="t-robotics"><path class="g" d="M46-4h8v4h-8z"/><path class="k" d="M38-15h24v11H38z"/><path fill="#a6d62f" d="M38-11.500h24v4H38z"/><path class="s" d="M56-15h6v11h-6z"/></g>
+<g id="t-ai"><path fill="none" stroke="var(--g)" stroke-width="2" d="M50 0v-8l-11-6M50-8l11-6M50-8v-10"/><circle cx="50" cy="-8" r="3" class="k"/><circle cx="38" cy="-15" r="4" fill="var(--d)"/><circle cx="62" cy="-15" r="4" fill="var(--d)"/><circle cx="50" cy="-20" r="4" class="w"/></g>
+<g id="t-power"><path class="g" d="M48.500-5h3v5h-3z"/><path fill="#ffc72c" d="M53-24l-11 12h7l-2 8 11-12h-7z"/></g>
+<g id="t-linux"><path class="g" d="M38.500-22h2.500V0h-2.500z"/><path class="p" stroke="var(--g)" stroke-width="1" d="M41-22h20v13H41z"/><path fill="none" stroke="#a6d62f" stroke-width="1.800" d="M44-18.500l3 3-3 3M50-12.500h6"/></g>
+<g id="t-scraping"><path class="g" d="M48.800-9h2.400v9h-2.400z"/><path class="w" d="M39-23a12 12 0 0 0 17 15z"/><path class="s" d="M39-23a12 12 0 0 0 17 15l-1.500-1.500A12 12 0 0 1 39-23z"/><path fill="none" stroke="var(--k)" stroke-width="1.800" d="M47.500-15.500l7-6.500"/><circle cx="55" cy="-22.500" r="2.400" fill="var(--d)"/></g>
+<g id="t-life"><path class="g" d="M48.800-9h2.400v9h-2.400z"/><ellipse class="spin" cx="39" cy="-10" rx="11" ry="2.800" fill="var(--d)"/><ellipse class="spin" cx="61" cy="-10" rx="11" ry="2.800" fill="var(--d)"/><circle cx="50" cy="-10" r="3" class="k"/></g>
+<g id="t-mind"><path class="k" d="M45-6h10v6H45z"/><path class="g" d="M45-4h10v1.300H45z"/><path fill="#ffe28a" d="M50-25a9 9 0 0 1 5.500 16.200V-6h-11v-2.800A9 9 0 0 1 50-25z"/><path fill="none" stroke="#b36b00" stroke-width="1.400" d="M47-7v-6l3 2.500 3-2.500v6"/></g>
+<g id="t-notes"><g transform="rotate(24 50 -8)"><path fill="var(--d)" d="M47-23h6V-4h-6z"/><path class="w" d="M47-4h6l-3 6z"/><path class="g" d="M47-26h6v3h-6z"/><path class="s" d="M51-23h2V-4h-2z"/></g></g>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="lay" aria-hidden="true"><i style="--n:0"><b></b></i><i style="--n:1"><b></b></i><i style="--n:2"><b></b></i><i style="--n:3"><b></b></i><i style="--n:4"><b></b></i><i style="--n:5"><b></b></i></div>
+<div class="shell">
+<aside class="sidebar">
+<div class="sidebar__inner">
+<div class="sidebar__top">
+<a class="brand" href="/">
+<span class="brand__name">Yavuz<br>Ertuğrul</span>
+<span class="brand__kicker">Robotics · AI</span>
+</a>
+</div>
+<nav class="sidebar__nav tower" aria-label="Main">
+<span class="tower__bot" aria-hidden="true"><svg class="bot" viewBox="0 0 100 120" style="--c:var(--blue);--d:var(--yellow)" aria-hidden="true" focusable="false"><use href="#a1" y="92"/><use href="#b2"/><g><use href="#k4" x="30" y="86"/></g><use href="#d5" x="50" y="92"/><use href="#h4" y="86"/><use href="#t-ai" y="52"/></svg>
+</span>
+<a class="c-yellow" style="--i:0" href="/">Home</a>
+<a class="c-orange" style="--i:1" href="/writing/">Writing</a>
+<a class="c-magenta" style="--i:2" href="/sketches/">Sketches</a>
+<a class="c-purple" style="--i:3" href="/bookshelf/" aria-current="page">Bookshelf</a>
+<a class="c-blue" style="--i:4" href="/gallery/">Gallery</a>
+<a class="c-sky" style="--i:5" href="/play/">Play</a>
+<a class="c-teal" style="--i:6" href="/cv/">CV</a>
+<a class="c-lime" style="--i:7" href="/about/">About</a>
+<a class="c-white" style="--i:8" href="/whoami/">Whoami</a>
+<a class="c-tan" style="--i:9" href="/contact/">Contact</a>
+</nav>
+<div class="desk">
+<div class="desk__row needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search" title="Search (press /)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+<button type="button" class="estop" data-stop aria-pressed="false" aria-label="Stop all motion" title="Stop all motion"><i></i></button>
+</div>
+<div class="sidebar__foot">Yavuz Ertuğrul © 2026</div>
+</div>
+</div>
+</aside>
+<div class="shell__main">
+<header class="topbar">
+<a class="topbar__brand" href="/">
+<span class="brand__name">Yavuz Ertuğrul</span>
+<span class="brand__kicker">Robotics · AI</span>
+</a>
+<div class="topbar__actions needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+</div>
+</header>
+<main class="content" id="main">
+<h1 class="page-title">Bookshelf</h1>
+<p class="page-intro">Thousands books to read, thousands lives to live — welcome to my library.</p>
+<div class="now-reading">
+<img src="/images/sized/320/bookshelf_library/2025/d%C3%B6n%C3%BCs%C3%BCm.jpg.webp" srcset="/images/sized/320/bookshelf_library/2025/d%C3%B6n%C3%BCs%C3%BCm.jpg.webp 320w" sizes="150px" width="428" height="700" alt="" loading="eager" fetchpriority="high" decoding="async">
+<div>
+<p>Reading now</p>
+<h2>Dönüşüm</h2>
+<p>Franz Kafka</p>
+</div>
+</div>
+<p class="shelf-sum">42 read so far. Tap a cover for the note.</p><section class="shelf" aria-label="2025">
+<div class="shelf__rows">
+<button type="button" class="book" data-book data-title="Atatürk&#39;ün Son 100 Günü" data-author="Cevat Şenol" data-cover="/images/sized/320/bookshelf_library/2025/ataturkun_100_gunu.jpeg.webp" data-rating="" data-note="" aria-label="Atatürk&#39;ün Son 100 Günü, Cevat Şenol">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/2025/ataturkun_100_gunu.jpeg.webp" srcset="/images/sized/320/bookshelf_library/2025/ataturkun_100_gunu.jpeg.webp 320w" sizes="140px" width="800" height="1244" alt="" class="book__cover" loading="eager" fetchpriority="high" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Bilinmeyen Bir Kadının Mektubu" data-author="Stefan Zweig" data-cover="/images/sized/320/bookshelf_library/2025/bi-cli-cnmeyen-bi-cr-kadinin-mektubu.jpg.webp" data-rating="" data-note="" aria-label="Bilinmeyen Bir Kadının Mektubu, Stefan Zweig">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/2025/bi-cli-cnmeyen-bi-cr-kadinin-mektubu.jpg.webp" srcset="/images/sized/320/bookshelf_library/2025/bi-cli-cnmeyen-bi-cr-kadinin-mektubu.jpg.webp 231w" sizes="140px" width="231" height="362" alt="" class="book__cover" loading="eager" fetchpriority="high" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Dönüşüm" data-author="Franz Kafka" data-cover="/images/sized/320/bookshelf_library/2025/d%C3%B6n%C3%BCs%C3%BCm.jpg.webp" data-rating="" data-note="" aria-label="Dönüşüm, Franz Kafka">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/2025/d%C3%B6n%C3%BCs%C3%BCm.jpg.webp" srcset="/images/sized/320/bookshelf_library/2025/d%C3%B6n%C3%BCs%C3%BCm.jpg.webp 320w" sizes="140px" width="428" height="700" alt="" class="book__cover" loading="eager" fetchpriority="high" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Karabibik" data-author="Nabizade Nâzım" data-cover="/images/sized/320/bookshelf_library/2025/Karabibik.jpg.webp" data-rating="" data-note="" aria-label="Karabibik, Nabizade Nâzım">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/2025/Karabibik.jpg.webp" srcset="/images/sized/320/bookshelf_library/2025/Karabibik.jpg.webp 320w" sizes="140px" width="601" height="936" alt="" class="book__cover" loading="eager" fetchpriority="high" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Vatan Yahut Silistre" data-author="Namık Kemal" data-cover="/images/sized/320/bookshelf_library/2025/vatan-yahut-silistre.jpg.webp" data-rating="" data-note="" aria-label="Vatan Yahut Silistre, Namık Kemal">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/2025/vatan-yahut-silistre.jpg.webp" srcset="/images/sized/320/bookshelf_library/2025/vatan-yahut-silistre.jpg.webp 320w" sizes="140px" width="385" height="600" alt="" class="book__cover" loading="eager" fetchpriority="high" decoding="async">
+</button>
+</div>
+<h2 class="shelf__plank">2025 <span>5 books</span></h2>
+</section><section class="shelf" aria-label="2024">
+<div class="shelf__rows">
+<button type="button" class="book" data-book data-title="Atomic Habits" data-author="James Clear" data-cover="/images/sized/320/bookshelf_library/read_2024/atomic_habits.jpg.webp" data-rating="" data-note="" aria-label="Atomic Habits, James Clear">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2024/atomic_habits.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2024/atomic_habits.jpg.webp 320w" sizes="140px" width="663" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Rise of the Robots" data-author="Martin Ford" data-cover="/images/sized/320/bookshelf_library/read_2024/rise_of_robots.jpg.webp" data-rating="" data-note="" aria-label="Rise of the Robots, Martin Ford">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2024/rise_of_robots.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2024/rise_of_robots.jpg.webp 320w" sizes="140px" width="667" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Power and Progress" data-author="Daron Acemoğlu &amp; Simon Johnson" data-cover="/images/sized/320/bookshelf_library/read_2024/power_and_progress.jpg.webp" data-rating="" data-note="" aria-label="Power and Progress, Daron Acemoğlu &amp; Simon Johnson">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2024/power_and_progress.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2024/power_and_progress.jpg.webp 320w" sizes="140px" width="323" height="500" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Ikigai" data-author="Héctor García &amp; Francesc Miralles" data-cover="/images/sized/320/bookshelf_library/read_2024/ikigai.jpg.webp" data-rating="" data-note="" aria-label="Ikigai, Héctor García &amp; Francesc Miralles">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2024/ikigai.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2024/ikigai.jpg.webp 320w" sizes="140px" width="715" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Norse Myths" data-author="R.I. Page" data-cover="/images/sized/320/bookshelf_library/read_2024/Norse_Myths_R.I_Page.jpg.webp" data-rating="" data-note="" aria-label="Norse Myths, R.I. Page">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2024/Norse_Myths_R.I_Page.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2024/Norse_Myths_R.I_Page.jpg.webp 320w" sizes="140px" width="706" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+</div>
+<h2 class="shelf__plank">2024 <span>5 books</span></h2>
+</section><section class="shelf" aria-label="2023">
+<div class="shelf__rows">
+<button type="button" class="book" data-book data-title="Eski Çağ&#39;ın Büyük Komutanları" data-author="Andrew Roberts" data-cover="/images/sized/320/bookshelf_library/read_2023/eski_cag%C4%B1n_buyuk_komutanlar%C4%B1.jpeg.webp" data-rating="" data-note="" aria-label="Eski Çağ&#39;ın Büyük Komutanları, Andrew Roberts">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/eski_cag%C4%B1n_buyuk_komutanlar%C4%B1.jpeg.webp" srcset="/images/sized/320/bookshelf_library/read_2023/eski_cag%C4%B1n_buyuk_komutanlar%C4%B1.jpeg.webp 320w" sizes="140px" width="500" height="779" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Tesla: Portrait with Masks" data-author="Vladimir Pištalo" data-cover="/images/sized/320/bookshelf_library/read_2023/tesla_portrait_with_masks.png.webp" data-rating="" data-note="" aria-label="Tesla: Portrait with Masks, Vladimir Pištalo">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/tesla_portrait_with_masks.png.webp" srcset="/images/sized/320/bookshelf_library/read_2023/tesla_portrait_with_masks.png.webp 183w" sizes="140px" width="183" height="275" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Are You Smart Enough to Work at Google?" data-author="William Poundstone" data-cover="/images/sized/320/bookshelf_library/read_2023/google_smart_book.jpg.webp" data-rating="" data-note="" aria-label="Are You Smart Enough to Work at Google?, William Poundstone">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/google_smart_book.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2023/google_smart_book.jpg.webp 320w" sizes="140px" width="634" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Artificial Intelligence (HBR Insights)" data-author="Harvard Business Review" data-cover="/images/sized/320/bookshelf_library/read_2023/ai_harvard.jpg.webp" data-rating="" data-note="" aria-label="Artificial Intelligence (HBR Insights), Harvard Business Review">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/ai_harvard.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2023/ai_harvard.jpg.webp 320w" sizes="140px" width="333" height="500" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Quest for Artificial Intelligence" data-author="Nils J. Nilsson" data-cover="/images/sized/320/bookshelf_library/read_2023/quest_for_ai.jpg.webp" data-rating="" data-note="" aria-label="The Quest for Artificial Intelligence, Nils J. Nilsson">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/quest_for_ai.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2023/quest_for_ai.jpg.webp 320w" sizes="140px" width="667" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Prometheus Bound" data-author="Aeschylus" data-cover="/images/sized/320/bookshelf_library/read_2023/Prometheus_Bound.jpg.webp" data-rating="" data-note="" aria-label="Prometheus Bound, Aeschylus">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/Prometheus_Bound.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2023/Prometheus_Bound.jpg.webp 320w" sizes="140px" width="625" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Geleceği Görenler" data-author="Fırat Demirel" data-cover="/images/sized/320/bookshelf_library/read_2023/gelecegi_g%C3%B6renler.jpg.webp" data-rating="" data-note="" aria-label="Geleceği Görenler, Fırat Demirel">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/gelecegi_g%C3%B6renler.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2023/gelecegi_g%C3%B6renler.jpg.webp 320w" sizes="140px" width="385" height="600" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Permanent Record" data-author="Edward Snowden" data-cover="/images/sized/320/bookshelf_library/read_2023/snowden.jpeg.webp" data-rating="" data-note="" aria-label="Permanent Record, Edward Snowden">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/snowden.jpeg.webp" srcset="/images/sized/320/bookshelf_library/read_2023/snowden.jpeg.webp 181w" sizes="140px" width="181" height="278" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Elon Musk" data-author="Ashlee Vance" data-cover="/images/sized/320/bookshelf_library/read_2023/elon_musk.jpg.webp" data-rating="" data-note="" aria-label="Elon Musk, Ashlee Vance">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_2023/elon_musk.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_2023/elon_musk.jpg.webp 320w" sizes="140px" width="662" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+</div>
+<h2 class="shelf__plank">2023 <span>9 books</span></h2>
+</section><section class="shelf" aria-label="Before 2023">
+<div class="shelf__rows">
+<button type="button" class="book" data-book data-title="Chess Story" data-author="Stefan Zweig" data-cover="/images/sized/320/bookshelf_library/read_before_2023/chess_story.jpg.webp" data-rating="" data-note="" aria-label="Chess Story, Stefan Zweig">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/chess_story.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/chess_story.jpg.webp 320w" sizes="140px" width="623" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Tesla: Aforizmalar" data-author="Nikola Tesla" data-cover="/images/sized/320/bookshelf_library/read_before_2023/tesla_aforizmalar.jpg.webp" data-rating="" data-note="" aria-label="Tesla: Aforizmalar, Nikola Tesla">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/tesla_aforizmalar.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/tesla_aforizmalar.jpg.webp 320w" sizes="140px" width="384" height="600" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Art of War" data-author="Sun Tzu" data-cover="/images/sized/320/bookshelf_library/read_before_2023/the_art_of_war.jpg.webp" data-rating="" data-note="" aria-label="The Art of War, Sun Tzu">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/the_art_of_war.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/the_art_of_war.jpg.webp 320w" sizes="140px" width="1400" height="2120" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="TED Talks" data-author="Chris Anderson" data-cover="/images/sized/320/bookshelf_library/read_before_2023/ted.jpg.webp" data-rating="" data-note="" aria-label="TED Talks, Chris Anderson">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/ted.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/ted.jpg.webp 320w" sizes="140px" width="612" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Origin" data-author="Dan Brown" data-cover="/images/sized/320/bookshelf_library/read_before_2023/origin.jpg.webp" data-rating="" data-note="" aria-label="Origin, Dan Brown">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/origin.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/origin.jpg.webp 320w" sizes="140px" width="661" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Angels &amp; Demons" data-author="Dan Brown" data-cover="/images/sized/320/bookshelf_library/read_before_2023/angels_and_demons.jpg.webp" data-rating="" data-note="" aria-label="Angels &amp; Demons, Dan Brown">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/angels_and_demons.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/angels_and_demons.jpg.webp 320w" sizes="140px" width="644" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Digital Fortress" data-author="Dan Brown" data-cover="/images/sized/320/bookshelf_library/read_before_2023/digital_fortress.jpg.webp" data-rating="" data-note="" aria-label="Digital Fortress, Dan Brown">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/digital_fortress.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/digital_fortress.jpg.webp 320w" sizes="140px" width="550" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Harry Potter and the Goblet of Fire" data-author="J.K. Rowling" data-cover="/images/sized/320/bookshelf_library/read_before_2023/harry_potter_and_goblet_fire.jpg.webp" data-rating="" data-note="" aria-label="Harry Potter and the Goblet of Fire, J.K. Rowling">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/harry_potter_and_goblet_fire.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/harry_potter_and_goblet_fire.jpg.webp 320w" sizes="140px" width="688" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Alchemist" data-author="Paulo Coelho" data-cover="/images/sized/320/bookshelf_library/read_before_2023/the_alchemist.jpg.webp" data-rating="" data-note="" aria-label="The Alchemist, Paulo Coelho">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/the_alchemist.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/the_alchemist.jpg.webp 320w" sizes="140px" width="652" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Outliers" data-author="Malcolm Gladwell" data-cover="/images/sized/320/bookshelf_library/read_before_2023/outliers.jpg.webp" data-rating="" data-note="" aria-label="Outliers, Malcolm Gladwell">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/outliers.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/outliers.jpg.webp 320w" sizes="140px" width="630" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Animal Farm" data-author="George Orwell" data-cover="/images/sized/320/bookshelf_library/read_before_2023/AnimalFarm.jpg.webp" data-rating="" data-note="" aria-label="Animal Farm, George Orwell">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/AnimalFarm.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/AnimalFarm.jpg.webp 320w" sizes="140px" width="980" height="1493" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Last Day of a Condemned Man" data-author="Victor Hugo" data-cover="/images/sized/320/bookshelf_library/read_before_2023/the_last_day_of_a_condemned_man.jpg.webp" data-rating="" data-note="" aria-label="The Last Day of a Condemned Man, Victor Hugo">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/the_last_day_of_a_condemned_man.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/the_last_day_of_a_condemned_man.jpg.webp 320w" sizes="140px" width="1200" height="1915" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Little Prince" data-author="Antoine de Saint-Exupéry" data-cover="/images/sized/320/bookshelf_library/read_before_2023/little_prince.jpg.webp" data-rating="" data-note="" aria-label="The Little Prince, Antoine de Saint-Exupéry">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/little_prince.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/little_prince.jpg.webp 320w" sizes="140px" width="456" height="640" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Buyology" data-author="Martin Lindstrom" data-cover="/images/sized/320/bookshelf_library/read_before_2023/buyology.jpg.webp" data-rating="" data-note="" aria-label="Buyology, Martin Lindstrom">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/buyology.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/buyology.jpg.webp 320w" sizes="140px" width="649" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Da Vinci Code" data-author="Dan Brown" data-cover="/images/sized/320/bookshelf_library/read_before_2023/davinci_code.jpg.webp" data-rating="" data-note="" aria-label="The Da Vinci Code, Dan Brown">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/davinci_code.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/davinci_code.jpg.webp 320w" sizes="140px" width="641" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Roman Empire and Its Germanic Peoples" data-author="Herwig Wolfram" data-cover="/images/sized/320/bookshelf_library/read_before_2023/the_roman_empire_and_its_germanic_people.jpg.webp" data-rating="" data-note="" aria-label="The Roman Empire and Its Germanic Peoples, Herwig Wolfram">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/the_roman_empire_and_its_germanic_people.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/the_roman_empire_and_its_germanic_people.jpg.webp 233w" sizes="140px" width="233" height="350" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Avrupa Tarihi Üzerine Yazılar" data-author="Önder Kaya" data-cover="/images/sized/320/bookshelf_library/read_before_2023/avrupa_tarihi_%C3%BCzerine_yaz%C4%B1lar.jpeg.webp" data-rating="" data-note="" aria-label="Avrupa Tarihi Üzerine Yazılar, Önder Kaya">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/avrupa_tarihi_%C3%BCzerine_yaz%C4%B1lar.jpeg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/avrupa_tarihi_%C3%BCzerine_yaz%C4%B1lar.jpeg.webp 320w" sizes="140px" width="500" height="779" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Inferno" data-author="Dan Brown" data-cover="/images/sized/320/bookshelf_library/read_before_2023/inferno.jpg.webp" data-rating="" data-note="" aria-label="Inferno, Dan Brown">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/inferno.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/inferno.jpg.webp 320w" sizes="140px" width="657" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Fourth Industrial Revolution" data-author="Klaus Schwab" data-cover="/images/sized/320/bookshelf_library/read_before_2023/fourth_%C4%B1ndustr%C4%B1al_revolut%C4%B1on.jpg.webp" data-rating="" data-note="" aria-label="The Fourth Industrial Revolution, Klaus Schwab">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/fourth_%C4%B1ndustr%C4%B1al_revolut%C4%B1on.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/fourth_%C4%B1ndustr%C4%B1al_revolut%C4%B1on.jpg.webp 320w" sizes="140px" width="667" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="The Lost Symbol" data-author="Dan Brown" data-cover="/images/sized/320/bookshelf_library/read_before_2023/lost_symbol.jpg.webp" data-rating="" data-note="" aria-label="The Lost Symbol, Dan Brown">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/lost_symbol.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/lost_symbol.jpg.webp 320w" sizes="140px" width="660" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Les Misérables" data-author="Victor Hugo" data-cover="/images/sized/320/bookshelf_library/read_before_2023/les_misarables.jpg.webp" data-rating="" data-note="" aria-label="Les Misérables, Victor Hugo">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/les_misarables.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/les_misarables.jpg.webp 320w" sizes="140px" width="652" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="1984" data-author="George Orwell" data-cover="/images/sized/320/bookshelf_library/read_before_2023/1984.jpg.webp" data-rating="" data-note="" aria-label="1984, George Orwell">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/1984.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/1984.jpg.webp 320w" sizes="140px" width="696" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+<button type="button" class="book" data-book data-title="Brave New World" data-author="Aldous Huxley" data-cover="/images/sized/320/bookshelf_library/read_before_2023/brave_new_world.jpg.webp" data-rating="" data-note="" aria-label="Brave New World, Aldous Huxley">
+<span class="book__pages" aria-hidden="true"></span>
+<img src="/images/sized/320/bookshelf_library/read_before_2023/brave_new_world.jpg.webp" srcset="/images/sized/320/bookshelf_library/read_before_2023/brave_new_world.jpg.webp 320w" sizes="140px" width="650" height="1000" alt="" class="book__cover" loading="lazy" decoding="async">
+</button>
+</div>
+<h2 class="shelf__plank">Before 2023 <span>23 books</span></h2>
+</section>
+<dialog class="booknote" id="book-note" aria-labelledby="book-note-title">
+<button type="button" class="desk__btn booknote__close" data-booknote-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+<div class="booknote__body">
+<img class="booknote__cover" id="book-note-cover" src="data:," alt="">
+<div>
+<h2 class="booknote__title" id="book-note-title"></h2>
+<p class="booknote__author" id="book-note-author"></p>
+<div class="rating" id="book-note-rating" role="img" aria-label="Rating"></div>
+<p class="booknote__note" id="book-note-text"></p>
+</div>
+</div>
+</dialog>
+</main>
+<footer class="site-foot">
+<div class="site-foot__row">
+<div>
+<p><span data-asked>No cookies and no tracking on this site; everything it shows comes from its own address.</span>
+</p>
+</div>
+<div class="site-foot__links">
+<a href="https://github.com/yavuzCodiin" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/yavuzertugrul/" rel="noopener">LinkedIn</a>
+<a href="https://medium.com/@yavuzertugrul" rel="noopener">Medium</a>
+<a href="/contact/">Email</a>
+<a href="/atom.xml">RSS</a>
+<a href="/privacy/">Privacy</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<nav class="dock" aria-label="Main (small screens)">
+<a class="c-yellow" href="/">Home</a>
+<a class="c-orange" href="/writing/">Writing</a>
+<a class="c-magenta" href="/sketches/">Sketches</a>
+<a class="c-purple dock--more" href="/bookshelf/" aria-current="page">Bookshelf</a>
+<a class="c-blue dock--more" href="/gallery/">Gallery</a>
+<a class="c-sky" href="/play/">Play</a>
+<a class="c-teal dock--more" href="/cv/">CV</a>
+<a class="c-lime dock--more" href="/about/">About</a>
+<a class="c-white dock--more" href="/whoami/">Whoami</a>
+<a class="c-tan dock--more" href="/contact/">Contact</a>
+<button type="button" class="dock__all is-here" popovertarget="site-menu" aria-label="All pages">All</button>
+</nav>
+<div class="menu" id="site-menu" popover>
+<nav class="tower" aria-label="All pages">
+<a class="c-yellow" style="--i:0" href="/">Home</a>
+<a class="c-orange" style="--i:1" href="/writing/">Writing</a>
+<a class="c-magenta" style="--i:2" href="/sketches/">Sketches</a>
+<a class="c-purple" style="--i:3" href="/bookshelf/" aria-current="page">Bookshelf</a>
+<a class="c-blue" style="--i:4" href="/gallery/">Gallery</a>
+<a class="c-sky" style="--i:5" href="/play/">Play</a>
+<a class="c-teal" style="--i:6" href="/cv/">CV</a>
+<a class="c-lime" style="--i:7" href="/about/">About</a>
+<a class="c-white" style="--i:8" href="/whoami/">Whoami</a>
+<a class="c-tan" style="--i:9" href="/contact/">Contact</a>
+</nav>
+<div class="desk">
+<div class="desk__row needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search" title="Search (press /)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+<button type="button" class="estop" data-stop aria-pressed="false" aria-label="Stop all motion" title="Stop all motion"><i></i></button>
+</div>
+</div>
+<div class="menu__links">
+<a href="https://github.com/yavuzCodiin" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/yavuzertugrul/" rel="noopener">LinkedIn</a>
+<a href="https://medium.com/@yavuzertugrul" rel="noopener">Medium</a>
+</div>
+</div>
+<dialog class="finder" id="search-dialog" aria-label="Search">
+<form class="finder__field" method="dialog">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+<input type="search" id="search-input" placeholder="Posts, notes, sketches" aria-label="Search posts, notes and sketches" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+<button class="tag" value="close">Close</button>
+</form>
+<div class="finder__results" id="search-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
+<div class="lightbox__stage" data-stage><img id="lightbox-img" src="data:," alt="" hidden><canvas id="lightbox-bricks" hidden></canvas></div>
+<div class="lightbox__bar">
+<button type="button" class="desk__btn" data-step="-1" aria-label="Previous picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+<button type="button" class="desk__btn" data-step="1" aria-label="Next picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+<span class="lightbox__say" id="lightbox-say"></span>
+<button type="button" class="desk__btn" data-zoom="-1" aria-label="Zoom out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+<button type="button" class="desk__btn" data-zoom="1" aria-label="Zoom in"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+<button type="button" class="desk__btn lightbox__build" data-build hidden>Build it in bricks</button>
+<button type="button" class="desk__btn" data-lightbox-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+</div>
+</dialog>
+</body>
+</html>

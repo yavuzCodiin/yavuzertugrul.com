@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wl07UHFUFfMehNASLHZYOeXtFsw5ZflOIornC+bD7JY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Web Scraping Series Part IV — World Coins with Scrapy &amp; Data Analysis with Pandas — Yavuz Ertuğrul</title>
+<meta name="description" content="Scrapy for the crawl, pandas for the analysis — antique coin data from collection to clean tables.">
+<link rel="canonical" href="https://yavuzertugrul.com/web-scraping-part-iv-world-coins-scrapy-pandas">
+<meta property="og:site_name" content="Yavuz Ertuğrul">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Web Scraping Series Part IV — World Coins with Scrapy &amp; Data Analysis with Pandas">
+<meta property="og:description" content="Scrapy for the crawl, pandas for the analysis — antique coin data from collection to clean tables.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yavuzertugrul.com/web-scraping-part-iv-world-coins-scrapy-pandas">
+<meta property="og:image" content="https://yavuzertugrul.com/images/medium_images/World_Coins_with_Scrapy_&_Data_Analysis_with_Pandas.jpg">
+<meta property="og:image:width" content="682">
+<meta property="og:image:height" content="677">
+<meta property="og:image:alt" content="Web Scraping Series Part IV — World Coins with Scrapy &amp; Data Analysis with Pandas">
+<meta property="article:published_time" content="2024-01-14T00:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#151817">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Web Scraping Series Part IV — World Coins with Scrapy & Data Analysis with Pandas",
+  "description": "Scrapy for the crawl, pandas for the analysis — antique coin data from collection to clean tables.",
+  "datePublished": "2024-01-14T00:00:00+00:00",
+  "image": "https://yavuzertugrul.com/images/medium_images/World_Coins_with_Scrapy_&_Data_Analysis_with_Pandas.jpg",
+  "url": "https://yavuzertugrul.com/web-scraping-part-iv-world-coins-scrapy-pandas",
+  "mainEntityOfPage": "https://yavuzertugrul.com/web-scraping-part-iv-world-coins-scrapy-pandas",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yavuz Ertuğrul",
+    "url": "https://yavuzertugrul.com/"
+  }
+}</script>
+<link rel="preload" href="/fonts/Tugla.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css?v=8f29b4c5">
+<script src="/assets/js/first.js?v=8f29b4c5"></script>
+<link rel="alternate" type="application/atom+xml" title="Yavuz Ertuğrul" href="/atom.xml">
+<script src="/assets/js/site.js?v=8f29b4c5" defer></script>
+<script src="/assets/js/read.js?v=8f29b4c5" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"href_matches":"/images/*"}},{"not":{"selector_matches":"[rel~=noopener]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="room c-teal">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-moon" viewBox="0 0 12 12"><path fill="#ecebe4" d="M4 0h4v1h-4zM2 1h4v1h-4zM1 2h4v1h-4zM1 3h3v1h-3zM0 4h4v1h-4zM0 5h4v1h-4zM0 6h4v1h-4zM0 7h4v1h-4zM11 7h1v1h-1zM1 8h4v1h-4zM10 8h2v1h-2zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z"/><path fill="#b4b8b1" d="M6 0h2v1h-2zM5 1h1v1h-1zM4 2h1v1h-1zM0 7h1v1h-1zM11 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h2v1h-2zM8 10h2v1h-2zM4 11h4v1h-4z"/><path fill="#b4b8b1" d="M2 5h1v1H2zM4 9h1v1H4z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 12 12"><path fill="#ffc72c" d="M5 0h2v1h-2zM1 1h1v1h-1zM5 1h2v1h-2zM10 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM4 3h4v1h-4zM3 4h6v1h-6zM0 5h2v1h-2zM3 5h6v1h-6zM10 5h2v1h-2zM0 6h2v1h-2zM3 6h6v1h-6zM10 6h2v1h-2zM3 7h6v1h-6zM4 8h4v1h-4zM2 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM5 10h2v1h-2zM10 10h1v1h-1zM5 11h2v1h-2z"/><path fill="#ff7a2f" d="M1 1h1v1h-1zM5 1h2v1h-2zM10 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM0 6h2v1h-2zM10 6h2v1h-2zM3 7h1v1h-1zM8 7h1v1h-1zM4 8h4v1h-4zM2 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM5 11h2v1h-2z"/></symbol>
+</svg>
+<svg class="parts" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<g id="k2"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM.3.3h19.4v11.4H.3z"/><path class="l" d="M.3.3h19.4v1.5H.3z"/><path class="s" d="M.3 9.9h19.4v1.8H.3zM18.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4z"/></g>
+<g id="k3"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM22.2-2h5.6v2h-5.6zM.3.3h29.4v11.4H.3z"/><path class="l" d="M.3.3h29.4v1.5H.3z"/><path class="s" d="M.3 9.9h29.4v1.8H.3zM28.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4zM26.4-2h1.4v2h-1.4z"/></g>
+<g id="k4"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM22.2-2h5.6v2h-5.6zM32.2-2h5.6v2h-5.6zM.3.3h39.4v11.4H.3z"/><path class="l" d="M.3.3h39.4v1.5H.3z"/><path class="s" d="M.3 9.9h39.4v1.8H.3zM38.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4zM26.4-2h1.4v2h-1.4zM36.4-2h1.4v2h-1.4z"/></g>
+<g id="eye"><circle r="5.6" class="w"/><circle r="2.7" class="p" cx=".6"/><circle r="1" cx="1.7" cy="-1.3" class="w"/></g>
+<g id="b0"><path class="g" d="M36 101h28v7H36z"/><rect class="k" x="19" y="98" width="19" height="20" rx="4"/><rect class="k" x="62" y="98" width="19" height="20" rx="4"/><path class="s" d="M19 103h19v2H19zM19 109h19v2H19zM62 103h19v2H62zM62 109h19v2H62z"/><path class="l" d="M22 98h13v1.4H22zM65 98h13v1.4H65z"/></g>
+<g id="b1"><path class="g" d="M28 103h44v6H28z"/><rect class="k" x="16" y="94" width="13" height="24" rx="5"/><rect class="k" x="71" y="94" width="13" height="24" rx="5"/><path class="s" d="M20 94h2v24h-2zM75 94h2v24h-2z"/><path fill="var(--d)" d="M29 102h3v8h-3zM68 102h3v8h-3z"/></g>
+<g id="b2"><path class="g" d="M36 98h9v13h-9zM55 98h9v13h-9z"/><path class="s" d="M43 98h2v13h-2zM62 98h2v13h-2z"/><path fill="var(--d)" d="M29 110h18v8H29zM53 110h18v8H53z"/><path class="l" d="M29 110h18v1.5H29zM53 110h18v1.5H53z"/><path class="s" d="M29 116h18v2H29zM53 116h18v2H53z"/></g>
+<g id="b3"><path class="k" d="M34 98h32l-6 8H40z"/><circle cx="50" cy="107" r="11" fill="var(--d)"/><path class="l" d="M42 101.500a11 11 0 0 1 10-5l-.5 2a10 10 0 0 0-8 4z"/><path class="s" d="M60.500 104a11 11 0 0 1-19 10 13 13 0 0 0 19-10z"/><path class="k" d="M36 98h28v3H36z"/></g>
+<g id="b4"><path fill="none" stroke="var(--g)" stroke-width="3" stroke-linejoin="round" d="M42 98l16 3.500-16 3.500 16 3.500-16 3.500h16"/><path class="k" d="M34 112h32l3 6H31z"/><path class="l" d="M34 112h32l.6 1.300H33.400z"/></g>
+<g id="b5"><path class="k" d="M27 98h46l7 11H20z"/><path class="l" d="M27 98h46l.8 1.400H26.200z"/><circle cx="29" cy="112.500" r="5.500" class="g"/><circle cx="50" cy="112.500" r="5.500" class="g"/><circle cx="71" cy="112.500" r="5.500" class="g"/><circle cx="29" cy="112.500" r="2" class="k"/><circle cx="50" cy="112.500" r="2" class="k"/><circle cx="71" cy="112.500" r="2" class="k"/></g>
+<g id="d1"><rect x="-12" y="-7" width="24" height="14" rx="1.500" class="p"/><path fill="none" stroke="#a6d62f" stroke-width="2" stroke-linecap="square" d="M-7.500-3l3 3-3 3M0 3.200h6"/></g>
+<g id="d2"><circle r="7.500" class="k"/><circle r="5" class="p"/><circle r="2.600" fill="#45b8ff"/><circle r="1.100" cx="-1.500" cy="-1.700" class="w"/></g>
+<g id="d3"><path class="w" d="M-9 5a9 9 0 0 1 18 0z"/><path fill="none" stroke="#14110f" stroke-width="1.600" stroke-linecap="round" d="M0 4l4.500-5"/><path class="k" d="M-10 5h20v2h-20z"/></g>
+<g id="d4"><path class="s" d="M-10-5h20v2.200h-20zM-10-1h20v2.200h-20zM-10 3h20v2.200h-20z"/></g>
+<g id="d5"><circle cx="-5" r="3.200" fill="var(--d)"/><circle cx="5" r="3.200" class="w"/><path class="s" d="M-8.200 0a3.200 3.200 0 0 0 6.400 0zM1.800 0a3.200 3.200 0 0 0 6.400 0z"/></g>
+<g id="hand"><path fill="none" stroke="var(--k)" stroke-width="3.200" stroke-linecap="round" d="M-4.500 7.500a5.400 5.400 0 1 1 9 0"/></g>
+<g id="a0"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l7 9v8"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><use href="#hand" x="81" y="21"/></g>
+<g id="a1"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l9-8v-7"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><g transform="translate(83 -19) rotate(180)"><use href="#hand"/></g></g>
+<g id="a2"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l8 6"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><g fill="var(--d)"><use href="#k2" x="76" y="-9"/></g><path fill="none" stroke="var(--k)" stroke-width="3.200" stroke-linecap="round" d="M80 5.500h11"/></g>
+<g id="a3"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-8 6 3 8M74 0l7 9v8"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="21" y="19"/><path class="g" d="M79.500 22h4v16h-4zM77 36h9v5l-3 3v-4h-3v4l-3-3z"/><path class="s" d="M82 22h1.500v14H82z"/><use href="#hand" x="81" y="21"/></g>
+<g id="a4"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M27 2h-6M73 2h6"/><circle cx="19" cy="2" r="4" fill="var(--d)"/><circle cx="81" cy="2" r="4" fill="var(--d)"/></g>
+<g id="h0"><path class="k" d="M43-4h14v4H43z"/><g transform="translate(30 -16)"><use href="#k4"/></g><g transform="translate(30 -28)"><use href="#k4"/></g><use class="eye" href="#eye" x="41" y="-16"/><use class="eye" href="#eye" x="59" y="-16"/></g>
+<g id="h1"><path class="k" d="M43-4h14v4H43z"/><g transform="translate(35 -16)"><use href="#k3"/></g><g transform="translate(35 -28)"><use href="#k3"/></g><rect x="33" y="-21" width="34" height="9" rx="2" class="p"/><g class="eye"><rect x="38" y="-18.500" width="8" height="4" rx="1" fill="#45b8ff"/><rect x="54" y="-18.500" width="8" height="4" rx="1" fill="#45b8ff"/></g></g>
+<g id="h2"><path class="k" d="M43-4h14v4H43z"/><path fill="var(--c)" d="M29-4a21 21 0 0 1 42 0z"/><path class="l" d="M34.500-15A21 21 0 0 1 50-25v1.700A19 19 0 0 0 36-14z"/><path class="s" d="M29-6h42v2H29zM62-21a21 21 0 0 1 9 15h-3a21 21 0 0 0-8-16z"/><circle cx="50" cy="-13" r="8" class="k"/><use class="eye" href="#eye" x="50" y="-13"/><path fill="var(--c)" d="M47-27h6v2.500h-6z"/></g>
+<g id="h3"><path class="k" d="M46-9h8v9h-8z"/><path class="g" d="M36-11h28v4H36z"/><rect x="27" y="-26" width="22" height="17" rx="2.500" fill="var(--c)"/><rect x="51" y="-26" width="22" height="17" rx="2.500" fill="var(--c)"/><path class="l" d="M29-26h18v1.500H29zM53-26h18v1.500H53z"/><path class="s" d="M29-11h18v2H29zM53-11h18v2H53z"/><circle cx="38" cy="-17.500" r="6.800" class="k"/><circle cx="62" cy="-17.500" r="6.800" class="k"/><use class="eye" href="#eye" x="38" y="-17.500"/><use class="eye" href="#eye" x="62" y="-17.500"/></g>
+<g id="h4"><path class="k" d="M43-4h14v4H43z"/><rect x="26" y="-34" width="48" height="30" rx="4" fill="var(--c)"/><path class="l" d="M29-34h42v1.600H29z"/><path class="s" d="M29-6h42v2H29z"/><rect x="31" y="-29.500" width="38" height="21" rx="2.500" class="p"/><g class="eye" fill="none" stroke="#a6d62f" stroke-width="2.600" stroke-linecap="round"><path d="M42-23v3.500M58-23v3.500M43-14.500q7 4.500 14 0"/></g></g>
+<g id="h5"><path class="k" d="M44-4h12v4H44z"/><g transform="translate(40 -16)"><use href="#k2"/></g><g fill="var(--d)" transform="translate(40 -28)"><use href="#k2"/></g><g transform="translate(40 -40)"><use href="#k2"/></g><rect x="38" y="-23" width="24" height="15" rx="7.500" class="k"/><use class="eye" href="#eye" x="50" y="-15.500"/></g>
+<g id="t-robotics"><path class="g" d="M46-4h8v4h-8z"/><path class="k" d="M38-15h24v11H38z"/><path fill="#a6d62f" d="M38-11.500h24v4H38z"/><path class="s" d="M56-15h6v11h-6z"/></g>
+<g id="t-ai"><path fill="none" stroke="var(--g)" stroke-width="2" d="M50 0v-8l-11-6M50-8l11-6M50-8v-10"/><circle cx="50" cy="-8" r="3" class="k"/><circle cx="38" cy="-15" r="4" fill="var(--d)"/><circle cx="62" cy="-15" r="4" fill="var(--d)"/><circle cx="50" cy="-20" r="4" class="w"/></g>
+<g id="t-power"><path class="g" d="M48.500-5h3v5h-3z"/><path fill="#ffc72c" d="M53-24l-11 12h7l-2 8 11-12h-7z"/></g>
+<g id="t-linux"><path class="g" d="M38.500-22h2.500V0h-2.500z"/><path class="p" stroke="var(--g)" stroke-width="1" d="M41-22h20v13H41z"/><path fill="none" stroke="#a6d62f" stroke-width="1.800" d="M44-18.500l3 3-3 3M50-12.500h6"/></g>
+<g id="t-scraping"><path class="g" d="M48.800-9h2.400v9h-2.400z"/><path class="w" d="M39-23a12 12 0 0 0 17 15z"/><path class="s" d="M39-23a12 12 0 0 0 17 15l-1.500-1.500A12 12 0 0 1 39-23z"/><path fill="none" stroke="var(--k)" stroke-width="1.800" d="M47.500-15.500l7-6.500"/><circle cx="55" cy="-22.500" r="2.400" fill="var(--d)"/></g>
+<g id="t-life"><path class="g" d="M48.800-9h2.400v9h-2.400z"/><ellipse class="spin" cx="39" cy="-10" rx="11" ry="2.800" fill="var(--d)"/><ellipse class="spin" cx="61" cy="-10" rx="11" ry="2.800" fill="var(--d)"/><circle cx="50" cy="-10" r="3" class="k"/></g>
+<g id="t-mind"><path class="k" d="M45-6h10v6H45z"/><path class="g" d="M45-4h10v1.300H45z"/><path fill="#ffe28a" d="M50-25a9 9 0 0 1 5.500 16.200V-6h-11v-2.800A9 9 0 0 1 50-25z"/><path fill="none" stroke="#b36b00" stroke-width="1.400" d="M47-7v-6l3 2.500 3-2.500v6"/></g>
+<g id="t-notes"><g transform="rotate(24 50 -8)"><path fill="var(--d)" d="M47-23h6V-4h-6z"/><path class="w" d="M47-4h6l-3 6z"/><path class="g" d="M47-26h6v3h-6z"/><path class="s" d="M51-23h2V-4h-2z"/></g></g>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="lay" aria-hidden="true"><i style="--n:0"><b></b></i><i style="--n:1"><b></b></i><i style="--n:2"><b></b></i><i style="--n:3"><b></b></i><i style="--n:4"><b></b></i><i style="--n:5"><b></b></i></div>
+<div class="shell">
+<aside class="sidebar">
+<div class="sidebar__inner">
+<div class="sidebar__top">
+<a class="brand" href="/">
+<span class="brand__name">Yavuz<br>Ertuğrul</span>
+<span class="brand__kicker">Robotics · AI</span>
+</a>
+</div>
+<nav class="sidebar__nav tower" aria-label="Main">
+<span class="tower__bot" aria-hidden="true"><svg class="bot" viewBox="0 0 100 120" style="--c:var(--blue);--d:var(--yellow)" aria-hidden="true" focusable="false"><use href="#a1" y="92"/><use href="#b2"/><g><use href="#k4" x="30" y="86"/></g><use href="#d5" x="50" y="92"/><use href="#h4" y="86"/><use href="#t-ai" y="52"/></svg>
+</span>
+<a class="c-yellow" style="--i:0" href="/">Home</a>
+<a class="c-orange" style="--i:1" href="/writing/" aria-current="page">Writing</a>
+<a class="c-magenta" style="--i:2" href="/sketches/">Sketches</a>
+<a class="c-purple" style="--i:3" href="/bookshelf/">Bookshelf</a>
+<a class="c-blue" style="--i:4" href="/gallery/">Gallery</a>
+<a class="c-sky" style="--i:5" href="/play/">Play</a>
+<a class="c-teal" style="--i:6" href="/cv/">CV</a>
+<a class="c-lime" style="--i:7" href="/about/">About</a>
+<a class="c-white" style="--i:8" href="/whoami/">Whoami</a>
+<a class="c-tan" style="--i:9" href="/contact/">Contact</a>
+</nav>
+<div class="desk">
+<div class="desk__row needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search" title="Search (press /)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+<button type="button" class="estop" data-stop aria-pressed="false" aria-label="Stop all motion" title="Stop all motion"><i></i></button>
+</div>
+<div class="sidebar__foot">Yavuz Ertuğrul © 2026</div>
+</div>
+</div>
+</aside>
+<div class="shell__main">
+<header class="topbar">
+<a class="topbar__brand" href="/">
+<span class="brand__name">Yavuz Ertuğrul</span>
+<span class="brand__kicker">Robotics · AI</span>
+</a>
+<div class="topbar__actions needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+</div>
+</header>
+<main class="content content--read" id="main">
+<header class="slab">
+<div class="slab__bot"><svg class="bot" viewBox="0 0 100 120" style="--c:var(--teal);--d:var(--orange)" aria-hidden="true" focusable="false"><use href="#a0" y="68"/><use href="#b3"/><g><use href="#k4" x="30" y="86"/></g><g fill="var(--d)"><use href="#k2" x="30" y="74"/><use href="#k2" x="50" y="74"/></g><g><use href="#k4" x="30" y="62"/></g><use href="#d1" x="50" y="80"/><use href="#h4" y="62"/><use href="#t-scraping" y="28"/></svg>
+</div>
+<h1 class="post__title">Web Scraping Series Part IV — World Coins with Scrapy & Data Analysis with Pandas</h1>
+<p class="post__meta">
+<a href="/writing/scraping/">Scraping</a>
+<span class="post__date">14 January 2024</span><span>9 min</span><span>24 pictures</span><span>36 pieces of code</span><a href="https://levelup.gitconnected.com/web-scraping-series-part-iv-world-coins-with-scrapy-data-analysis-with-pandas-6222bb8d6aa7" rel="noopener">Also on Medium</a>
+</p>
+<a class="post__series" href="#series">Part 4 of 4: Web Scraping</a>
+</header>
+<div class="post-grid">
+<article>
+<details class="toc-mobile needs-js" data-toc-mobile>
+<summary>On this page</summary>
+<nav class="toc" data-toc-target aria-label="On this page"></nav>
+</details><figure class="post__hero">
+<img src="/images/sized/720/medium_images/World_Coins_with_Scrapy_&_Data_Analysis_with_Pandas.jpg.webp" srcset="/images/sized/320/medium_images/World_Coins_with_Scrapy_&_Data_Analysis_with_Pandas.jpg.webp 320w, /images/sized/720/medium_images/World_Coins_with_Scrapy_&_Data_Analysis_with_Pandas.jpg.webp 682w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="682" height="677" alt="Web Scraping Series Part IV — World Coins with Scrapy &amp; Data Analysis with Pandas" loading="eager" fetchpriority="high" decoding="async">
+</figure>
+<div class="prose" id="post-body">
+<p>As an enthusiastic collector of antique coins, I have always been fascinated by the rich history each piece embodies. These coins are not only currency, but also links to our past. Some may have been used in times of war, others for everyday transactions like buying food, books, clothes or acquiring a new home. Each coin holds a story, a glimpse into the lives and times of those who once held them.</p>
+<p>My journey as a collector often takes me through antique bazaars, online marketplaces, and networks of fellow enthusiasts. It’s a pursuit that combines my love for history with the thrill of discovery. Among my collection, there are a few coins that stand out, not just for their historical significance, but for their art. More than just metal, these coins are miniature masterpieces, a showcase of the craftsmanship and artistic sensibilities of their time.</p>
+<p>In each coin, I see the confluence of economy, art, and history. They are a reminder of the evolution of societies, the rise and fall of economies and the way art reflects the times. This collection is not just a hobby for me; it’s a journey through time, an exploration of the human story etched in metal.</p>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-01.jpeg" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-01.jpeg.webp 1024w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-01.jpeg.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="1024" height="1368" alt="Antique coins — Photograph by author" />
+<figcaption>Antique coins — Photograph by author</figcaption>
+</figure>
+<p>In the first three parts I talked about <strong>BeautifulSoup, requests, HTML structure, Selenium, browser automation, X, Instagram and GitHub scraping,</strong> if you want to catch up I suggest you check them:</p>
+<h3 id="part-i">Part I:</h3>
+<p><a href="https://levelup.gitconnected.com/web-scraping-series-part-i-imdbs-most-popular-movies-with-requests-and-beautifulsoup-19dfcc0f524a">Web Scraping Series Part I — IMDb’s Most Popular Movies with Requests and BeautifulSoup</a></p>
+<h3 id="part-ii">Part II:</h3>
+<p><a href="https://levelup.gitconnected.com/web-scraping-series-part-ii-x-feed-selenium-c10ceb4b1a12">Web Scraping Series Part II — X Feed &amp; Selenium</a></p>
+<h3 id="part-iii">Part III:</h3>
+<p><a href="https://levelup.gitconnected.com/web-scraping-series-part-iii-practice-with-instagram-github-99359590198f">Web Scraping Series Part III — Practice with Instagram &amp; GitHub</a></p>
+<p>One of the data scientists that I talked to said:</p>
+<blockquote>
+<p>To become a better data scientist, you have to get your hands dirty, and you should get your own data, you should find data from your personal data(e.g. smart watches), get the data from the internet, clean that ugly data and turn it into meaningful stories. In this process you will tear a lot of hair, you will say it doesn’t work, I can’t do it, but in the end this is the way to learn.</p>
+</blockquote>
+<p>In the fourth installment I will combine scraping the data from VCoins with a tool called <strong>Scrapy</strong> and after that I will clean and try to analyze the data I obtain from there with <strong>Pandas,</strong> let’s start.</p>
+<p>First of all I will use a Python virtual environment to compile my project and I will install all my necessary libraries and more to my virtual environment. I suggest you use it in your projects because sometimes versions cause problems and also if you are going to try this project on Windows you need to configure some settings. Luckily I have done it on Windows and I will first show you that.</p>
+<h2 id="virtual-environment">Virtual Environment</h2>
+<figure>
+<video class="clip" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-02.mp4" poster="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-02.poster.webp" width="640" height="640" style="aspect-ratio: 640 / 640" muted="" loop="" playsinline="" preload="none" aria-label="created with DALL-E 3 by author with ❤" data-clip=""></video>
+<figcaption>created with DALL-E 3 by author with ❤</figcaption>
+</figure>
+<h3 id="pip-installation">Pip Installation</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python get-pip.py
+</code></pre></div></div>
+<h3 id="add-python-topath">Add Python to Path</h3>
+<p>You need to find your Python executable location to add it to Path. It usually looks like this:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>C:\Users\USER\AppData\Local\Programs\Python
+</code></pre></div></div>
+<p>Then you need to find Edit the system environment variables, click on Environment Variables and add this path there.</p>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-03.webp" alt="Edit the system environment variables — Screenshot by author" />
+<figcaption>Edit the system environment variables — Screenshot by author</figcaption>
+</figure>
+<h3 id="creating-virtual-environment">Creating Virtual environment</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python -m venv venv
+</code></pre></div></div>
+<p>When you create a virtual environment named venv you will find a Scripts folder in it and inside it there is a file called activate. This is a batch file. We will activate our environment with this.</p>
+<h3 id="activating-venv">Activating venv</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>venv\Scripts\activate
+</code></pre></div></div>
+<p>Now we are ready to use our virtual environment.</p>
+<p>If you face the “<strong>Execution_Policies</strong>” problem, you can run the following script on PowerShell:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Set-ExecutionPolicy RemoteSigned
+</code></pre></div></div>
+<h3 id="installing-packages-intovenv">Installing packages into venv</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python -m pip install "package-name"
+</code></pre></div></div>
+<p>That’s it. We can install <strong>any package we want with any version we need without making our environment messier</strong>, or dealing with problems because of all other modules in the same environment etc.</p>
+<h3 id="deactivating-venv">Deactivating venv</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>deactivate
+</code></pre></div></div>
+<p>When we are done, we can simply close our virtual environment with deactivate.</p>
+<p>You can check this documentation for more: <a href="https://docs.python.org/3/tutorial/venv.html#">Virtual Environments and Packages</a></p>
+<p>Let’s install our packages:</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>Scrapy
+pip <span class="nb">install </span>pandas
+pip <span class="nb">install </span>numpy
+</code></pre></div></div>
+<h2 id="what-isscrapy">What is Scrapy?</h2>
+<p>Scrapy is simply a high-level web crawling and scraping framework that helps us to extract structured data from websites. It can be used for various purposes, including data mining, monitoring, and automated testing.</p>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-04.png" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-04.png.webp 1024w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-04.png.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="1024" height="1024" alt="created with DALL-E 3 by author with ❤" />
+<figcaption>created with DALL-E 3 by author with ❤</figcaption>
+</figure>
+<p>Documentation =&gt; <a href="https://docs.scrapy.org/en/latest/#">Scrapy 2.11 documentation — Scrapy 2.11.0 documentation</a></p>
+<h3 id="starting-project">Starting Project</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrapy startproject "project_name"
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-05.webp" alt="folder project_darphane (Mint Office) — Screenshot by author" />
+<figcaption>folder project_darphane (Mint Office) — Screenshot by author</figcaption>
+</figure>
+<p>After we start our project, our folder has files like settings.py where you can configure your spider settings, items.py, pipelines.py etc. and the most important one is the <strong>spiders</strong> folder. We will configure our spider and it will do what we ask for. We can create different spiders for different jobs. To begin with I suggest you check the <a href="https://docs.scrapy.org/en/latest/#">documentation</a>. It really helps you to understand what’s going on.</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span> <span class="nn">scrapy</span>
+
+<span class="k">class</span> <span class="nc">QuotesSpider</span><span class="p">(</span><span class="n">scrapy</span><span class="p">.</span><span class="n">Spider</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s">"quotes"</span>
+
+    <span class="k">def</span> <span class="nf">start_requests</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">urls</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="s">"https://quotes.toscrape.com/page/1/"</span><span class="p">,</span>
+            <span class="s">"https://quotes.toscrape.com/page/2/"</span><span class="p">,</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">url</span> <span class="ow">in</span> <span class="n">urls</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">scrapy</span><span class="p">.</span><span class="n">Request</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="bp">self</span><span class="p">.</span><span class="n">parse</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+        <span class="n">page</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="n">url</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s">"/"</span><span class="p">)[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s">"quotes-</span><span class="si">{</span><span class="n">page</span><span class="si">}</span><span class="s">.html"</span>
+        <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">).</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="n">body</span><span class="p">)</span>
+        <span class="bp">self</span><span class="p">.</span><span class="n">log</span><span class="p">(</span><span class="sa">f</span><span class="s">"Saved file </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+</code></pre></div></div>
+<p>You can find examples like this in the documentation, spider structure looks like this, the important thing is name must be unique. You will use the spider’s name to crawl data.</p>
+<p>There is a shortcut to the start_requests method:</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">import</span> <span class="nn">scrapy</span>
+
+<span class="k">class</span> <span class="nc">QuotesSpider</span><span class="p">(</span><span class="n">scrapy</span><span class="p">.</span><span class="n">Spider</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s">"quotes"</span>
+    <span class="n">start_urls</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s">"https://quotes.toscrape.com/page/1/"</span><span class="p">,</span>
+        <span class="s">"https://quotes.toscrape.com/page/2/"</span><span class="p">,</span>
+    <span class="p">]</span>
+
+    <span class="k">def</span> <span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+        <span class="n">page</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="n">url</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="s">"/"</span><span class="p">)[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s">"quotes-</span><span class="si">{</span><span class="n">page</span><span class="si">}</span><span class="s">.html"</span>
+        <span class="n">Path</span><span class="p">(</span><span class="n">filename</span><span class="p">).</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="n">body</span><span class="p">)</span>
+</code></pre></div></div>
+<h3 id="crawling-withscrapy">Crawling with Scrapy</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrapy crawl quotes <span class="c">#quetos spider will get into action</span>
+scrapy crawl quotes <span class="nt">-o</span> quotes.json <span class="c">#with this you can save data into json format</span>
+</code></pre></div></div>
+<h3 id="crawling-via-scrapyshell">Crawling via Scrapy Shell</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrapy shell "url" #with this you can directly get the data to analyze in the shell
+</code></pre></div></div>
+<ul>
+<li>From the Scrapy shell you can directly analyze to see output</li>
+</ul>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">response</span><span class="p">.</span><span class="n">css</span><span class="p">(</span><span class="s">"title::text"</span><span class="p">).</span><span class="n">get</span><span class="p">()</span>
+<span class="c1"># Output: 'Quotes to Scrape'
+</span></code></pre></div></div>
+<p>That’s it for now. For more information you can check the documentation I gave above. It is enough for you to understand deeper.</p>
+<h2 id="what-ispandas">What is Pandas?</h2>
+<figure>
+<video class="clip" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-06.mp4" poster="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-06.poster.webp" width="640" height="640" style="aspect-ratio: 640 / 640" muted="" loop="" playsinline="" preload="none" aria-label="created with DALL-E 3 by author with ❤" data-clip=""></video>
+<figcaption>created with DALL-E 3 by author with ❤</figcaption>
+</figure>
+<p>Pandas is an open-source Python library that has changed the game in data analysis and manipulation. Think of pandas as a <strong>Swiss Army knife</strong>. It’s <strong>powerful</strong> yet <strong>user-friendly</strong>, <strong>complex</strong> yet <strong>approachable</strong>, and it’s the tool for anyone looking to make sense of data.</p>
+<p>At its core, pandas is designed to work with ‘<strong>DataFrame</strong>’ objects, which you can imagine as supercharged Excel spreadsheets that can hold a wide array of data types and are bound by rows and columns. With pandas, tasks like reading data from various sources, cleaning it to a usable format, exploring it to find trends, and even visualizing it for presentations are simplified.</p>
+<p>Why pandas? Because it streamlines complex processes into <strong>one or two lines of code </strong>— processes that otherwise would have taken countless steps in traditional programming languages. It’s especially popular in academic research, finance, and commercial data analytics because of its ability to handle large datasets efficiently and intuitively.</p>
+<h3 id="installation">Installation</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip install pandas
+</code></pre></div></div>
+<h3 id="example-from-pandas-documentation">Example from pandas documentation</h3>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+<span class="n">df_exe</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s">"One"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="s">"Time data"</span><span class="p">:</span> <span class="n">pd</span><span class="p">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s">"20130102"</span><span class="p">),</span>
+        <span class="s">"Series"</span><span class="p">:</span> <span class="n">pd</span><span class="p">.</span><span class="n">Series</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="n">dtype</span><span class="o">=</span><span class="s">"float32"</span><span class="p">),</span>
+        <span class="s">"Numpy Array"</span><span class="p">:</span> <span class="n">np</span><span class="p">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s">"int32"</span><span class="p">),</span>
+        <span class="s">"Catalog"</span><span class="p">:</span> <span class="n">pd</span><span class="p">.</span><span class="n">Categorical</span><span class="p">([</span><span class="s">"Chair"</span><span class="p">,</span> <span class="s">"Tv"</span><span class="p">,</span> <span class="s">"Mirror"</span><span class="p">,</span> <span class="s">"Sofa"</span><span class="p">]),</span>
+        <span class="s">"F"</span><span class="p">:</span> <span class="s">"example"</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">df_exe</span>
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-07.webp" alt="Output of df_exe DataFrame — Screenshot by author" />
+<figcaption>Output of df_exe DataFrame — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>df_exe[df_exe["Catalog"]=="Mirror"]
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-08.webp" alt="Output of selecting specific row — Screenshot by author" />
+<figcaption>Output of selecting specific row — Screenshot by author</figcaption>
+</figure>
+<p>We will explore more with the project so for now we are done with it. For detailed information you can check <a href="https://pandas.pydata.org/docs/index.html">pandas documentation</a>.</p>
+<h2 id="project-vcoins">Project VCoins</h2>
+<blockquote>
+<p>Part 1: Getting the Data</p>
+</blockquote>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-09.webp" srcset="/images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-09.webp.webp 629w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="629" height="809" alt="VCoins — Screenshot by author" />
+<figcaption>VCoins — Screenshot by author</figcaption>
+</figure>
+<p>When I checked the website I saw the structure is like this and I decided to get the <strong>seller name, money,</strong> and <strong>price</strong> of it so I checked its HTML structure to see what to extract.</p>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-10.webp" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-10.webp.webp 1024w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-10.webp.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="1024" height="267" alt="view page source — Screenshot by author" />
+<figcaption>view page source — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>scrapy shell "https://www.vcoins.com/en/coins/world-1945.aspx"
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-11.webp" alt="Scrapy shell — Screenshot by author" />
+<figcaption>Scrapy shell — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>response.css("div.item-link a::text").extract()
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-12.webp" alt="Seller — Screenshot by author" />
+<figcaption>Seller — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>response.css("p.description a::text").extract()
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-13.webp" alt="Money — Screenshot by author" />
+<figcaption>Money — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>response.css("div.prices span.newitemsprice::text").extract()[::2]
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-14.webp" alt="Price_Symbol — Screenshot by author" />
+<figcaption>Price_Symbol — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>response.css("div.prices span.newitemsprice::text").extract()[1::2]
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-15.webp" alt="Price — Screenshot by author" />
+<figcaption>Price — Screenshot by author</figcaption>
+</figure>
+<p>These are data of one page, and I want my spider to search all the pages available and return the data so I will check the pagination part on the bottom.</p>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-16.webp" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-16.webp.webp 898w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-16.webp.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="898" height="81" alt="pagination — Screenshot by author" />
+<figcaption>pagination — Screenshot by author</figcaption>
+</figure>
+<p>It will go until there is nothing.</p>
+<p>I first did this project with getting text output, then for <strong>CSV (comma separated values)</strong> output for data analysis. I won’t show the code of the text part but here is the output.</p>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-17.webp" alt="Output data as .txt — Screenshot by author" />
+<figcaption>Output data as .txt — Screenshot by author</figcaption>
+</figure>
+<p><strong>| Importing Libraries</strong></p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">scrapy</span>  <span class="c1"># Import the scrapy library
+</span><span class="kn">import</span> <span class="nn">csv</span>  <span class="c1"># Import the csv library
+</span></code></pre></div></div>
+<p><strong>| __init__</strong></p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Define a new spider class which inherits from scrapy.Spider.
+</span><span class="k">class</span> <span class="nc">MoneySpider</span><span class="p">(</span><span class="n">scrapy</span><span class="p">.</span><span class="n">Spider</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s">"moneyspider_csv"</span>
+    <span class="n">page_count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">money_count</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="n">start_urls</span> <span class="o">=</span> <span class="p">[</span><span class="s">"https://www.vcoins.com/en/coins/world-1945.aspx"</span><span class="p">]</span>
+</code></pre></div></div>
+<p><strong>| start_requests</strong></p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">start_requests</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="bp">self</span><span class="p">.</span><span class="nb">file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s">'money.csv'</span><span class="p">,</span> <span class="s">'w'</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s">''</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s">'UTF-8'</span><span class="p">)</span>  <span class="c1"># Open a new CSV file in write mode.
+</span>    <span class="bp">self</span><span class="p">.</span><span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="p">.</span><span class="n">writer</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="nb">file</span><span class="p">)</span>  <span class="c1"># Create a CSV writer object.
+</span>    <span class="bp">self</span><span class="p">.</span><span class="n">writer</span><span class="p">.</span><span class="n">writerow</span><span class="p">([</span><span class="s">'Count'</span><span class="p">,</span> <span class="s">'Seller'</span><span class="p">,</span> <span class="s">'Money'</span><span class="p">,</span> <span class="s">'Price'</span><span class="p">])</span>  <span class="c1"># Write the header row in the CSV file.
+</span>    <span class="k">return</span> <span class="p">[</span><span class="n">scrapy</span><span class="p">.</span><span class="n">Request</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">url</span><span class="p">)</span> <span class="k">for</span> <span class="n">url</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">.</span><span class="n">start_urls</span><span class="p">]</span>  <span class="c1"># Return a list of scrapy.Request objects for each URL.
+</span></code></pre></div></div>
+<p><strong>| parse</strong></p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># This method processes the response from each URL
+</span><span class="k">def</span> <span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">response</span><span class="p">):</span>
+    <span class="c1"># Extract the names
+</span>    <span class="n">money_names</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="n">css</span><span class="p">(</span><span class="s">"div.item-link a::text"</span><span class="p">).</span><span class="n">extract</span><span class="p">()</span>
+    <span class="c1"># Extract the years
+</span>    <span class="n">money_years</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="n">css</span><span class="p">(</span><span class="s">"p.description a::text"</span><span class="p">).</span><span class="n">extract</span><span class="p">()</span>
+    <span class="c1"># Extract the currency symbols
+</span>    <span class="n">money_symbols</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="n">css</span><span class="p">(</span><span class="s">"div.prices span.newitemsprice::text"</span><span class="p">).</span><span class="n">extract</span><span class="p">()[::</span><span class="mi">2</span><span class="p">]</span>
+    <span class="c1"># Extract the prices
+</span>    <span class="n">money_prices</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="n">css</span><span class="p">(</span><span class="s">"div.prices span.newitemsprice::text"</span><span class="p">).</span><span class="n">extract</span><span class="p">()[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span>
+    <span class="c1"># Combine the currency symbols and prices
+</span>    <span class="n">combined_prices</span> <span class="o">=</span> <span class="p">[</span><span class="n">money_symbols</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">money_prices</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">money_prices</span><span class="p">))]</span>
+</code></pre></div></div>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Loop through the extracted items and write each to a row in the CSV file.
+</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">money_names</span><span class="p">)):</span>
+    <span class="bp">self</span><span class="p">.</span><span class="n">writer</span><span class="p">.</span><span class="n">writerow</span><span class="p">([</span><span class="bp">self</span><span class="p">.</span><span class="n">money_count</span><span class="p">,</span> <span class="n">money_names</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">money_years</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">combined_prices</span><span class="p">[</span><span class="n">i</span><span class="p">]])</span>
+    <span class="bp">self</span><span class="p">.</span><span class="n">money_count</span> <span class="o">+=</span> <span class="mi">1</span>
+</code></pre></div></div>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Extract the URL for the next page
+</span><span class="n">next_page_url</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="n">css</span><span class="p">(</span><span class="s">"div.pagination a::attr(href)"</span><span class="p">).</span><span class="n">extract_first</span><span class="p">()</span>
+<span class="c1"># If there is a URL for the next page, construct the full URL and continue scraping.
+</span><span class="k">if</span> <span class="n">next_page_url</span><span class="p">:</span>
+    <span class="n">absolute_next_page_url</span> <span class="o">=</span> <span class="n">response</span><span class="p">.</span><span class="n">urljoin</span><span class="p">(</span><span class="n">next_page_url</span><span class="p">)</span>
+    <span class="bp">self</span><span class="p">.</span><span class="n">page_count</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="p">.</span><span class="n">page_count</span> <span class="o">!=</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">scrapy</span><span class="p">.</span><span class="n">Request</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="n">absolute_next_page_url</span><span class="p">,</span> <span class="n">callback</span><span class="o">=</span><span class="bp">self</span><span class="p">.</span><span class="n">parse</span><span class="p">,</span> <span class="n">dont_filter</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="bp">self</span><span class="p">.</span><span class="nb">file</span><span class="p">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div></div>
+<p><strong>| Output</strong></p>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-18.webp" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-18.webp.webp 1024w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-18.webp.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="1024" height="600" alt="CSV output — Screenshot by author" />
+<figcaption>CSV output — Screenshot by author</figcaption>
+</figure>
+<blockquote>
+<p>Part 2: Data Analysis</p>
+</blockquote>
+<p>We successfully extracted the CSV data, now it is time for us to analyze.</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">pandas</span> <span class="k">as</span> <span class="n">pd</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="n">np</span>
+
+<span class="n">test</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s">"money.csv"</span><span class="p">,</span><span class="n">index_col</span><span class="o">=</span><span class="s">"Count"</span><span class="p">)</span>
+<span class="n">test</span>
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-19.webp" alt="Output as DataFrame — Screenshot by author" />
+<figcaption>Output as DataFrame — Screenshot by author</figcaption>
+</figure>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">test</span><span class="p">.</span><span class="n">shape</span>
+<span class="n">test</span><span class="p">.</span><span class="n">info</span><span class="p">()</span>
+<span class="n">test</span><span class="p">.</span><span class="n">describe</span><span class="p">()</span>
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-20.webp" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-20.webp.webp 1024w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-20.webp.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="1024" height="204" alt="Outputs of shape attribute, info and describe methods — Screenshot by author" />
+<figcaption>Outputs of shape attribute, info and describe methods — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>test.isnull().sum()
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-21.webp" alt="Output of NaN search — Screenshot by author" />
+<figcaption>Output of NaN search — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>test.drop_duplicates().sort_values(by="Price",ascending=False).head(25)
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-22.webp" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-22.webp.webp 739w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-22.webp.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="739" height="727" alt="Output sorted via Price — Screenshot by author" />
+<figcaption>Output sorted via Price — Screenshot by author</figcaption>
+</figure>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Regular expression(Regex) pattern to match 2, 3, or 4 consecutive digits.
+</span><span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s">'(\b\d{4}\b|\b\d{3}\b|\b\d{2}\b)'</span>
+<span class="n">test</span><span class="p">[</span><span class="s">'Extracted_Year'</span><span class="p">]</span> <span class="o">=</span> <span class="n">test</span><span class="p">[</span><span class="s">'Money'</span><span class="p">].</span><span class="nb">str</span><span class="p">.</span><span class="n">extract</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">expand</span><span class="o">=</span><span class="bp">False</span><span class="p">)</span>
+<span class="n">test</span><span class="p">[</span><span class="s">'Extracted_Year'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">test</span><span class="p">[</span><span class="s">'Extracted_Year'</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s">'coerce'</span><span class="p">).</span><span class="n">fillna</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">).</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">test</span><span class="p">.</span><span class="n">drop_duplicates</span><span class="p">().</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s">'Extracted_Year'</span><span class="p">,</span><span class="n">ascending</span><span class="o">=</span><span class="bp">False</span><span class="p">).</span><span class="n">head</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span>
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-23.webp" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-23.webp.webp 864w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-23.webp.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="864" height="883" alt="Extracting the Year &amp; Sorting by Year — Screenshot by author" />
+<figcaption>Extracting the Year &amp; Sorting by Year — Screenshot by author</figcaption>
+</figure>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">clean_price</span><span class="p">(</span><span class="n">price</span><span class="p">):</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="n">price</span><span class="p">.</span><span class="n">replace</span><span class="p">(</span><span class="s">'US$'</span><span class="p">,</span> <span class="s">''</span><span class="p">).</span><span class="n">replace</span><span class="p">(</span><span class="s">'€'</span><span class="p">,</span> <span class="s">''</span><span class="p">).</span><span class="n">replace</span><span class="p">(</span><span class="s">'£'</span><span class="p">,</span> <span class="s">''</span><span class="p">).</span><span class="n">replace</span><span class="p">(</span><span class="s">'NOK'</span><span class="p">,</span> <span class="s">''</span><span class="p">)</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="n">price</span><span class="p">.</span><span class="n">replace</span><span class="p">(</span><span class="s">','</span><span class="p">,</span> <span class="s">''</span><span class="p">).</span><span class="n">replace</span><span class="p">(</span><span class="s">'.'</span><span class="p">,</span> <span class="s">''</span><span class="p">)</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="n">price</span><span class="p">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">price</span>
+
+<span class="c1"># Apply the cleaning function to Price Column
+</span><span class="n">test</span><span class="p">[</span><span class="s">'Price'</span><span class="p">]</span> <span class="o">=</span> <span class="n">test</span><span class="p">[</span><span class="s">'Price'</span><span class="p">].</span><span class="nb">apply</span><span class="p">(</span><span class="n">clean_price</span><span class="p">)</span>
+<span class="n">test</span><span class="p">[</span><span class="s">'Price'</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">test</span><span class="p">[</span><span class="s">'Price'</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s">'coerce'</span><span class="p">)</span>
+<span class="n">test</span><span class="p">[[</span><span class="s">"Money"</span><span class="p">,</span> <span class="s">"Price"</span><span class="p">]].</span><span class="n">drop_duplicates</span><span class="p">().</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s">"Price"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="bp">False</span><span class="p">).</span><span class="n">head</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+</code></pre></div></div>
+<ul>
+<li>This is not the correct thing to do but I wanted to show you the cleaning process. I haven’t decided how to correctly sort my values because there are different currencies.</li>
+</ul>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-24.webp" alt="Cleaned Price Data — Screenshot by author" />
+<figcaption>Cleaned Price Data — Screenshot by author</figcaption>
+</figure>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">test</span><span class="p">[</span><span class="n">test</span><span class="p">[</span><span class="s">"Money"</span><span class="p">].</span><span class="nb">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span> <span class="p">:</span> <span class="n">x</span><span class="p">.</span><span class="n">startswith</span><span class="p">(</span><span class="s">"Elizabeth"</span><span class="p">))]</span>
+<span class="n">test</span><span class="p">[</span><span class="n">test</span><span class="p">[</span><span class="s">"Seller"</span><span class="p">].</span><span class="nb">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span> <span class="p">:</span> <span class="n">x</span><span class="p">.</span><span class="n">startswith</span><span class="p">(</span><span class="s">"Sovereign"</span><span class="p">))]</span>
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-25.webp" srcset="/images/sized/1440/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-25.webp.webp 1024w, /images/sized/720/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-25.webp.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="1024" height="500" alt="Search through Dataset — Screenshot by author" />
+<figcaption>Search through Dataset — Screenshot by author</figcaption>
+</figure>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>test[test["Money"].isin(["Elizabeth II 1966 Gillick Sovereign MS64"])]
+</code></pre></div></div>
+<figure>
+<img loading="lazy" decoding="async" src="/images/medium_posts/web-scraping-part-iv-world-coins-scrapy-pandas-26.webp" alt="Specific Search — Screenshot by author" />
+<figcaption>Specific Search — Screenshot by author</figcaption>
+</figure>
+<p>Thank you for taking the time to read through this piece. I’m glad to share these insights and hope they’ve been informative. If you enjoyed this article and are looking forward to more content like this, feel free to stay connected by following my Medium profile. Your support is greatly appreciated. Until the next article, take care and stay safe!</p>
+<p>Connect with me across the web, you can explore my digital world through the link below, including more articles, projects, and personal interests.</p>
+<p><a href="https://linktr.ee/yavuzertugrul">yavuzertugrul | Twitter, Instagram | Linktree</a></p>
+<p><a href="https://levelup.gitconnected.com/web-scraping-series-part-iv-world-coins-with-scrapy-data-analysis-with-pandas-6222bb8d6aa7">Web Scraping Series Part IV — World Coins with Scrapy &amp; Data Analysis with Pandas</a> was originally published in <a href="https://levelup.gitconnected.com">Level Up Coding</a> on Medium, where people are continuing the conversation by highlighting and responding to this story.</p>
+<script src="/assets/js/clip.js?v=8f29b4c5" defer></script>
+</div>
+<aside class="done" data-done="scraping 3 3 4 0 1 teal orange 1921 24 36" data-slug="web-scraping-part-iv-world-coins-scrapy-pandas" hidden>
+<svg class="bot" viewBox="0 0 100 120" style="--c:var(--teal);--d:var(--orange)" aria-hidden="true" focusable="false"><use href="#a0" y="68"/><use href="#b3"/><g><use href="#k4" x="30" y="86"/></g><g fill="var(--d)"><use href="#k2" x="30" y="74"/><use href="#k2" x="50" y="74"/></g><g><use href="#k4" x="30" y="62"/></g><use href="#d1" x="50" y="80"/><use href="#h4" y="62"/><use href="#t-scraping" y="28"/></svg>
+<p><span data-done-say></span> <a href="/play/#shelf">See your shelf</a></p>
+</aside>
+<nav class="series" id="series" aria-labelledby="series-title">
+<h2 id="series-title">Web Scraping, in 4 parts</h2>
+<ol class="series__parts">
+<li class="series__part">
+<a class="series__title" href="/web-scraping-part-i-imdb-requests-beautifulsoup">Web Scraping Series Part I — IMDb's Most Popular Movies with Requests and BeautifulSoup</a>
+</li>
+<li class="series__part">
+<a class="series__title" href="/web-scraping-part-ii-x-feed-selenium">Web Scraping Series Part II — X Feed & Selenium</a>
+</li>
+<li class="series__part">
+<a class="series__title" href="/web-scraping-part-iii-instagram-github">Web Scraping Series Part III — Practice with Instagram & GitHub</a>
+</li>
+<li class="series__part" aria-current="page">
+<span class="series__title">Web Scraping Series Part IV — World Coins with Scrapy & Data Analysis with Pandas</span> <span class="series__here">you are here</span>
+</li>
+</ol>
+</nav>
+</article>
+<aside class="toc-rail">
+<div class="kit" data-kit data-slug="web-scraping-part-iv-world-coins-scrapy-pandas">
+<div class="kit__bot"><svg class="bot kit__svg" viewBox="0 0 100 120" style="--c:var(--teal);--d:var(--orange)" aria-hidden="true" focusable="false"><g data-part><use href="#b3"/></g><g data-part><use href="#k4" x="30" y="86"/></g><g data-part fill="var(--d)"><use href="#k2" x="30" y="74"/><use href="#k2" x="50" y="74"/></g><g data-part><use href="#k4" x="30" y="62"/></g><g data-part><use href="#a0" y="68"/></g><g data-part><use href="#d1" x="50" y="80"/></g><g data-part><use href="#h4" y="62"/></g>
+<g data-part><use href="#t-scraping" y="28"/></g></svg>
+</div>
+<p class="kit__say" data-kit-say>This robot is built from the text: 1921 words, 24 pictures, 36 pieces of code. Read on and it comes together.</p>
+</div>
+<nav class="toc" data-toc-target aria-label="On this page"></nav>
+</aside>
+</div>
+<nav class="near" aria-label="Neighbours">
+<a class="near__one c-teal" href="/web-scraping-part-iii-instagram-github" rel="prev"><small lang="en">Before this</small>Web Scraping Series Part III — Practice with Instagram & GitHub</a>
+<a class="near__one near__one--next c-teal" href="/data-manipulation-with-pandas" rel="next"><small lang="en">After this</small>Data Manipulation with Pandas</a>
+</nav>
+</main>
+<footer class="site-foot">
+<div class="site-foot__row">
+<div>
+<p><span data-asked>No cookies and no tracking on this site; everything it shows comes from its own address.</span>
+</p>
+</div>
+<div class="site-foot__links">
+<a href="https://github.com/yavuzCodiin" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/yavuzertugrul/" rel="noopener">LinkedIn</a>
+<a href="https://medium.com/@yavuzertugrul" rel="noopener">Medium</a>
+<a href="/contact/">Email</a>
+<a href="/atom.xml">RSS</a>
+<a href="/privacy/">Privacy</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<nav class="dock" aria-label="Main (small screens)">
+<a class="c-yellow" href="/">Home</a>
+<a class="c-orange" href="/writing/" aria-current="page">Writing</a>
+<a class="c-magenta" href="/sketches/">Sketches</a>
+<a class="c-purple dock--more" href="/bookshelf/">Bookshelf</a>
+<a class="c-blue dock--more" href="/gallery/">Gallery</a>
+<a class="c-sky" href="/play/">Play</a>
+<a class="c-teal dock--more" href="/cv/">CV</a>
+<a class="c-lime dock--more" href="/about/">About</a>
+<a class="c-white dock--more" href="/whoami/">Whoami</a>
+<a class="c-tan dock--more" href="/contact/">Contact</a>
+<button type="button" class="dock__all" popovertarget="site-menu" aria-label="All pages">All</button>
+</nav>
+<div class="menu" id="site-menu" popover>
+<nav class="tower" aria-label="All pages">
+<a class="c-yellow" style="--i:0" href="/">Home</a>
+<a class="c-orange" style="--i:1" href="/writing/" aria-current="page">Writing</a>
+<a class="c-magenta" style="--i:2" href="/sketches/">Sketches</a>
+<a class="c-purple" style="--i:3" href="/bookshelf/">Bookshelf</a>
+<a class="c-blue" style="--i:4" href="/gallery/">Gallery</a>
+<a class="c-sky" style="--i:5" href="/play/">Play</a>
+<a class="c-teal" style="--i:6" href="/cv/">CV</a>
+<a class="c-lime" style="--i:7" href="/about/">About</a>
+<a class="c-white" style="--i:8" href="/whoami/">Whoami</a>
+<a class="c-tan" style="--i:9" href="/contact/">Contact</a>
+</nav>
+<div class="desk">
+<div class="desk__row needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search" title="Search (press /)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+<button type="button" class="estop" data-stop aria-pressed="false" aria-label="Stop all motion" title="Stop all motion"><i></i></button>
+</div>
+</div>
+<div class="menu__links">
+<a href="https://github.com/yavuzCodiin" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/yavuzertugrul/" rel="noopener">LinkedIn</a>
+<a href="https://medium.com/@yavuzertugrul" rel="noopener">Medium</a>
+</div>
+</div>
+<dialog class="finder" id="search-dialog" aria-label="Search">
+<form class="finder__field" method="dialog">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+<input type="search" id="search-input" placeholder="Posts, notes, sketches" aria-label="Search posts, notes and sketches" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+<button class="tag" value="close">Close</button>
+</form>
+<div class="finder__results" id="search-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
+<div class="lightbox__stage" data-stage><img id="lightbox-img" src="data:," alt="" hidden><canvas id="lightbox-bricks" hidden></canvas></div>
+<div class="lightbox__bar">
+<button type="button" class="desk__btn" data-step="-1" aria-label="Previous picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+<button type="button" class="desk__btn" data-step="1" aria-label="Next picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+<span class="lightbox__say" id="lightbox-say"></span>
+<button type="button" class="desk__btn" data-zoom="-1" aria-label="Zoom out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+<button type="button" class="desk__btn" data-zoom="1" aria-label="Zoom in"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+<button type="button" class="desk__btn lightbox__build" data-build hidden>Build it in bricks</button>
+<button type="button" class="desk__btn" data-lightbox-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+</div>
+</dialog>
+</body>
+</html>

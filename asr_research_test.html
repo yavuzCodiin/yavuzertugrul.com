@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wl07UHFUFfMehNASLHZYOeXtFsw5ZflOIornC+bD7JY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ASR (Automatic Speech Recognition) Research/Test — Yavuz Ertuğrul</title>
+<meta name="description" content="Whisper-class speech models running on real edge hardware.">
+<link rel="canonical" href="https://yavuzertugrul.com/asr_research_test">
+<meta property="og:site_name" content="Yavuz Ertuğrul">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ASR (Automatic Speech Recognition) Research/Test">
+<meta property="og:description" content="Whisper-class speech models running on real edge hardware.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yavuzertugrul.com/asr_research_test">
+<meta property="og:image" content="https://yavuzertugrul.com/images/post-9/nvidia_board.png">
+<meta property="og:image:width" content="716">
+<meta property="og:image:height" content="693">
+<meta property="og:image:alt" content="ASR (Automatic Speech Recognition) Research/Test">
+<meta property="article:published_time" content="2024-08-18T00:00:00+00:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#151817">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ASR (Automatic Speech Recognition) Research/Test",
+  "description": "Whisper-class speech models running on real edge hardware.",
+  "datePublished": "2024-08-18T00:00:00+00:00",
+  "image": "https://yavuzertugrul.com/images/post-9/nvidia_board.png",
+  "url": "https://yavuzertugrul.com/asr_research_test",
+  "mainEntityOfPage": "https://yavuzertugrul.com/asr_research_test",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Yavuz Ertuğrul",
+    "url": "https://yavuzertugrul.com/"
+  }
+}</script>
+<link rel="preload" href="/fonts/Tugla.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css?v=8f29b4c5">
+<script src="/assets/js/first.js?v=8f29b4c5"></script>
+<link rel="alternate" type="application/atom+xml" title="Yavuz Ertuğrul" href="/atom.xml">
+<script src="/assets/js/site.js?v=8f29b4c5" defer></script>
+<script src="/assets/js/read.js?v=8f29b4c5" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.xml"}},{"not":{"href_matches":"/images/*"}},{"not":{"selector_matches":"[rel~=noopener]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="room c-magenta">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-moon" viewBox="0 0 12 12"><path fill="#ecebe4" d="M4 0h4v1h-4zM2 1h4v1h-4zM1 2h4v1h-4zM1 3h3v1h-3zM0 4h4v1h-4zM0 5h4v1h-4zM0 6h4v1h-4zM0 7h4v1h-4zM11 7h1v1h-1zM1 8h4v1h-4zM10 8h2v1h-2zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z"/><path fill="#b4b8b1" d="M6 0h2v1h-2zM5 1h1v1h-1zM4 2h1v1h-1zM0 7h1v1h-1zM11 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM2 10h2v1h-2zM8 10h2v1h-2zM4 11h4v1h-4z"/><path fill="#b4b8b1" d="M2 5h1v1H2zM4 9h1v1H4z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 12 12"><path fill="#ffc72c" d="M5 0h2v1h-2zM1 1h1v1h-1zM5 1h2v1h-2zM10 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM4 3h4v1h-4zM3 4h6v1h-6zM0 5h2v1h-2zM3 5h6v1h-6zM10 5h2v1h-2zM0 6h2v1h-2zM3 6h6v1h-6zM10 6h2v1h-2zM3 7h6v1h-6zM4 8h4v1h-4zM2 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM5 10h2v1h-2zM10 10h1v1h-1zM5 11h2v1h-2z"/><path fill="#ff7a2f" d="M1 1h1v1h-1zM5 1h2v1h-2zM10 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM0 6h2v1h-2zM10 6h2v1h-2zM3 7h1v1h-1zM8 7h1v1h-1zM4 8h4v1h-4zM2 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM10 10h1v1h-1zM5 11h2v1h-2z"/></symbol>
+</svg>
+<svg class="parts" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<g id="k2"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM.3.3h19.4v11.4H.3z"/><path class="l" d="M.3.3h19.4v1.5H.3z"/><path class="s" d="M.3 9.9h19.4v1.8H.3zM18.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4z"/></g>
+<g id="k3"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM22.2-2h5.6v2h-5.6zM.3.3h29.4v11.4H.3z"/><path class="l" d="M.3.3h29.4v1.5H.3z"/><path class="s" d="M.3 9.9h29.4v1.8H.3zM28.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4zM26.4-2h1.4v2h-1.4z"/></g>
+<g id="k4"><path d="M2.2-2h5.6v2H2.2zM12.2-2h5.6v2h-5.6zM22.2-2h5.6v2h-5.6zM32.2-2h5.6v2h-5.6zM.3.3h39.4v11.4H.3z"/><path class="l" d="M.3.3h39.4v1.5H.3z"/><path class="s" d="M.3 9.9h39.4v1.8H.3zM38.7 1.8h1v8.1h-1zM6.4-2h1.4v2H6.4zM16.4-2h1.4v2h-1.4zM26.4-2h1.4v2h-1.4zM36.4-2h1.4v2h-1.4z"/></g>
+<g id="eye"><circle r="5.6" class="w"/><circle r="2.7" class="p" cx=".6"/><circle r="1" cx="1.7" cy="-1.3" class="w"/></g>
+<g id="b0"><path class="g" d="M36 101h28v7H36z"/><rect class="k" x="19" y="98" width="19" height="20" rx="4"/><rect class="k" x="62" y="98" width="19" height="20" rx="4"/><path class="s" d="M19 103h19v2H19zM19 109h19v2H19zM62 103h19v2H62zM62 109h19v2H62z"/><path class="l" d="M22 98h13v1.4H22zM65 98h13v1.4H65z"/></g>
+<g id="b1"><path class="g" d="M28 103h44v6H28z"/><rect class="k" x="16" y="94" width="13" height="24" rx="5"/><rect class="k" x="71" y="94" width="13" height="24" rx="5"/><path class="s" d="M20 94h2v24h-2zM75 94h2v24h-2z"/><path fill="var(--d)" d="M29 102h3v8h-3zM68 102h3v8h-3z"/></g>
+<g id="b2"><path class="g" d="M36 98h9v13h-9zM55 98h9v13h-9z"/><path class="s" d="M43 98h2v13h-2zM62 98h2v13h-2z"/><path fill="var(--d)" d="M29 110h18v8H29zM53 110h18v8H53z"/><path class="l" d="M29 110h18v1.5H29zM53 110h18v1.5H53z"/><path class="s" d="M29 116h18v2H29zM53 116h18v2H53z"/></g>
+<g id="b3"><path class="k" d="M34 98h32l-6 8H40z"/><circle cx="50" cy="107" r="11" fill="var(--d)"/><path class="l" d="M42 101.500a11 11 0 0 1 10-5l-.5 2a10 10 0 0 0-8 4z"/><path class="s" d="M60.500 104a11 11 0 0 1-19 10 13 13 0 0 0 19-10z"/><path class="k" d="M36 98h28v3H36z"/></g>
+<g id="b4"><path fill="none" stroke="var(--g)" stroke-width="3" stroke-linejoin="round" d="M42 98l16 3.500-16 3.500 16 3.500-16 3.500h16"/><path class="k" d="M34 112h32l3 6H31z"/><path class="l" d="M34 112h32l.6 1.300H33.400z"/></g>
+<g id="b5"><path class="k" d="M27 98h46l7 11H20z"/><path class="l" d="M27 98h46l.8 1.400H26.200z"/><circle cx="29" cy="112.500" r="5.500" class="g"/><circle cx="50" cy="112.500" r="5.500" class="g"/><circle cx="71" cy="112.500" r="5.500" class="g"/><circle cx="29" cy="112.500" r="2" class="k"/><circle cx="50" cy="112.500" r="2" class="k"/><circle cx="71" cy="112.500" r="2" class="k"/></g>
+<g id="d1"><rect x="-12" y="-7" width="24" height="14" rx="1.500" class="p"/><path fill="none" stroke="#a6d62f" stroke-width="2" stroke-linecap="square" d="M-7.500-3l3 3-3 3M0 3.200h6"/></g>
+<g id="d2"><circle r="7.500" class="k"/><circle r="5" class="p"/><circle r="2.600" fill="#45b8ff"/><circle r="1.100" cx="-1.500" cy="-1.700" class="w"/></g>
+<g id="d3"><path class="w" d="M-9 5a9 9 0 0 1 18 0z"/><path fill="none" stroke="#14110f" stroke-width="1.600" stroke-linecap="round" d="M0 4l4.500-5"/><path class="k" d="M-10 5h20v2h-20z"/></g>
+<g id="d4"><path class="s" d="M-10-5h20v2.200h-20zM-10-1h20v2.200h-20zM-10 3h20v2.200h-20z"/></g>
+<g id="d5"><circle cx="-5" r="3.200" fill="var(--d)"/><circle cx="5" r="3.200" class="w"/><path class="s" d="M-8.200 0a3.200 3.200 0 0 0 6.400 0zM1.800 0a3.200 3.200 0 0 0 6.400 0z"/></g>
+<g id="hand"><path fill="none" stroke="var(--k)" stroke-width="3.200" stroke-linecap="round" d="M-4.500 7.500a5.400 5.400 0 1 1 9 0"/></g>
+<g id="a0"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l7 9v8"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><use href="#hand" x="81" y="21"/></g>
+<g id="a1"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l9-8v-7"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><g transform="translate(83 -19) rotate(180)"><use href="#hand"/></g></g>
+<g id="a2"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-7 9v8M74 0l8 6"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="19" y="21"/><g fill="var(--d)"><use href="#k2" x="76" y="-9"/></g><path fill="none" stroke="var(--k)" stroke-width="3.200" stroke-linecap="round" d="M80 5.500h11"/></g>
+<g id="a3"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M26 0l-8 6 3 8M74 0l7 9v8"/><circle cx="27" r="4.500" class="k"/><circle cx="73" r="4.500" class="k"/><use href="#hand" x="21" y="19"/><path class="g" d="M79.500 22h4v16h-4zM77 36h9v5l-3 3v-4h-3v4l-3-3z"/><path class="s" d="M82 22h1.500v14H82z"/><use href="#hand" x="81" y="21"/></g>
+<g id="a4"><path fill="none" stroke="var(--g)" stroke-width="5" stroke-linecap="round" d="M27 2h-6M73 2h6"/><circle cx="19" cy="2" r="4" fill="var(--d)"/><circle cx="81" cy="2" r="4" fill="var(--d)"/></g>
+<g id="h0"><path class="k" d="M43-4h14v4H43z"/><g transform="translate(30 -16)"><use href="#k4"/></g><g transform="translate(30 -28)"><use href="#k4"/></g><use class="eye" href="#eye" x="41" y="-16"/><use class="eye" href="#eye" x="59" y="-16"/></g>
+<g id="h1"><path class="k" d="M43-4h14v4H43z"/><g transform="translate(35 -16)"><use href="#k3"/></g><g transform="translate(35 -28)"><use href="#k3"/></g><rect x="33" y="-21" width="34" height="9" rx="2" class="p"/><g class="eye"><rect x="38" y="-18.500" width="8" height="4" rx="1" fill="#45b8ff"/><rect x="54" y="-18.500" width="8" height="4" rx="1" fill="#45b8ff"/></g></g>
+<g id="h2"><path class="k" d="M43-4h14v4H43z"/><path fill="var(--c)" d="M29-4a21 21 0 0 1 42 0z"/><path class="l" d="M34.500-15A21 21 0 0 1 50-25v1.700A19 19 0 0 0 36-14z"/><path class="s" d="M29-6h42v2H29zM62-21a21 21 0 0 1 9 15h-3a21 21 0 0 0-8-16z"/><circle cx="50" cy="-13" r="8" class="k"/><use class="eye" href="#eye" x="50" y="-13"/><path fill="var(--c)" d="M47-27h6v2.500h-6z"/></g>
+<g id="h3"><path class="k" d="M46-9h8v9h-8z"/><path class="g" d="M36-11h28v4H36z"/><rect x="27" y="-26" width="22" height="17" rx="2.500" fill="var(--c)"/><rect x="51" y="-26" width="22" height="17" rx="2.500" fill="var(--c)"/><path class="l" d="M29-26h18v1.500H29zM53-26h18v1.500H53z"/><path class="s" d="M29-11h18v2H29zM53-11h18v2H53z"/><circle cx="38" cy="-17.500" r="6.800" class="k"/><circle cx="62" cy="-17.500" r="6.800" class="k"/><use class="eye" href="#eye" x="38" y="-17.500"/><use class="eye" href="#eye" x="62" y="-17.500"/></g>
+<g id="h4"><path class="k" d="M43-4h14v4H43z"/><rect x="26" y="-34" width="48" height="30" rx="4" fill="var(--c)"/><path class="l" d="M29-34h42v1.600H29z"/><path class="s" d="M29-6h42v2H29z"/><rect x="31" y="-29.500" width="38" height="21" rx="2.500" class="p"/><g class="eye" fill="none" stroke="#a6d62f" stroke-width="2.600" stroke-linecap="round"><path d="M42-23v3.500M58-23v3.500M43-14.500q7 4.500 14 0"/></g></g>
+<g id="h5"><path class="k" d="M44-4h12v4H44z"/><g transform="translate(40 -16)"><use href="#k2"/></g><g fill="var(--d)" transform="translate(40 -28)"><use href="#k2"/></g><g transform="translate(40 -40)"><use href="#k2"/></g><rect x="38" y="-23" width="24" height="15" rx="7.500" class="k"/><use class="eye" href="#eye" x="50" y="-15.500"/></g>
+<g id="t-robotics"><path class="g" d="M46-4h8v4h-8z"/><path class="k" d="M38-15h24v11H38z"/><path fill="#a6d62f" d="M38-11.500h24v4H38z"/><path class="s" d="M56-15h6v11h-6z"/></g>
+<g id="t-ai"><path fill="none" stroke="var(--g)" stroke-width="2" d="M50 0v-8l-11-6M50-8l11-6M50-8v-10"/><circle cx="50" cy="-8" r="3" class="k"/><circle cx="38" cy="-15" r="4" fill="var(--d)"/><circle cx="62" cy="-15" r="4" fill="var(--d)"/><circle cx="50" cy="-20" r="4" class="w"/></g>
+<g id="t-power"><path class="g" d="M48.500-5h3v5h-3z"/><path fill="#ffc72c" d="M53-24l-11 12h7l-2 8 11-12h-7z"/></g>
+<g id="t-linux"><path class="g" d="M38.500-22h2.500V0h-2.500z"/><path class="p" stroke="var(--g)" stroke-width="1" d="M41-22h20v13H41z"/><path fill="none" stroke="#a6d62f" stroke-width="1.800" d="M44-18.500l3 3-3 3M50-12.500h6"/></g>
+<g id="t-scraping"><path class="g" d="M48.800-9h2.400v9h-2.400z"/><path class="w" d="M39-23a12 12 0 0 0 17 15z"/><path class="s" d="M39-23a12 12 0 0 0 17 15l-1.500-1.500A12 12 0 0 1 39-23z"/><path fill="none" stroke="var(--k)" stroke-width="1.800" d="M47.500-15.500l7-6.500"/><circle cx="55" cy="-22.500" r="2.400" fill="var(--d)"/></g>
+<g id="t-life"><path class="g" d="M48.800-9h2.400v9h-2.400z"/><ellipse class="spin" cx="39" cy="-10" rx="11" ry="2.800" fill="var(--d)"/><ellipse class="spin" cx="61" cy="-10" rx="11" ry="2.800" fill="var(--d)"/><circle cx="50" cy="-10" r="3" class="k"/></g>
+<g id="t-mind"><path class="k" d="M45-6h10v6H45z"/><path class="g" d="M45-4h10v1.300H45z"/><path fill="#ffe28a" d="M50-25a9 9 0 0 1 5.500 16.200V-6h-11v-2.800A9 9 0 0 1 50-25z"/><path fill="none" stroke="#b36b00" stroke-width="1.400" d="M47-7v-6l3 2.500 3-2.500v6"/></g>
+<g id="t-notes"><g transform="rotate(24 50 -8)"><path fill="var(--d)" d="M47-23h6V-4h-6z"/><path class="w" d="M47-4h6l-3 6z"/><path class="g" d="M47-26h6v3h-6z"/><path class="s" d="M51-23h2V-4h-2z"/></g></g>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="lay" aria-hidden="true"><i style="--n:0"><b></b></i><i style="--n:1"><b></b></i><i style="--n:2"><b></b></i><i style="--n:3"><b></b></i><i style="--n:4"><b></b></i><i style="--n:5"><b></b></i></div>
+<div class="shell">
+<aside class="sidebar">
+<div class="sidebar__inner">
+<div class="sidebar__top">
+<a class="brand" href="/">
+<span class="brand__name">Yavuz<br>Ertuğrul</span>
+<span class="brand__kicker">Robotics · AI</span>
+</a>
+</div>
+<nav class="sidebar__nav tower" aria-label="Main">
+<span class="tower__bot" aria-hidden="true"><svg class="bot" viewBox="0 0 100 120" style="--c:var(--blue);--d:var(--yellow)" aria-hidden="true" focusable="false"><use href="#a1" y="92"/><use href="#b2"/><g><use href="#k4" x="30" y="86"/></g><use href="#d5" x="50" y="92"/><use href="#h4" y="86"/><use href="#t-ai" y="52"/></svg>
+</span>
+<a class="c-yellow" style="--i:0" href="/">Home</a>
+<a class="c-orange" style="--i:1" href="/writing/" aria-current="page">Writing</a>
+<a class="c-magenta" style="--i:2" href="/sketches/">Sketches</a>
+<a class="c-purple" style="--i:3" href="/bookshelf/">Bookshelf</a>
+<a class="c-blue" style="--i:4" href="/gallery/">Gallery</a>
+<a class="c-sky" style="--i:5" href="/play/">Play</a>
+<a class="c-teal" style="--i:6" href="/cv/">CV</a>
+<a class="c-lime" style="--i:7" href="/about/">About</a>
+<a class="c-white" style="--i:8" href="/whoami/">Whoami</a>
+<a class="c-tan" style="--i:9" href="/contact/">Contact</a>
+</nav>
+<div class="desk">
+<div class="desk__row needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search" title="Search (press /)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+<button type="button" class="estop" data-stop aria-pressed="false" aria-label="Stop all motion" title="Stop all motion"><i></i></button>
+</div>
+<div class="sidebar__foot">Yavuz Ertuğrul © 2026</div>
+</div>
+</div>
+</aside>
+<div class="shell__main">
+<header class="topbar">
+<a class="topbar__brand" href="/">
+<span class="brand__name">Yavuz Ertuğrul</span>
+<span class="brand__kicker">Robotics · AI</span>
+</a>
+<div class="topbar__actions needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+</div>
+</header>
+<main class="content content--read" id="main">
+<header class="slab">
+<div class="slab__bot"><svg class="bot" viewBox="0 0 100 120" style="--c:var(--magenta);--d:var(--yellow)" aria-hidden="true" focusable="false"><use href="#a1" y="68"/><use href="#b3"/><g><use href="#k4" x="30" y="86"/></g><g fill="var(--d)"><use href="#k2" x="30" y="74"/><use href="#k2" x="50" y="74"/></g><g><use href="#k4" x="30" y="62"/></g><use href="#d1" x="50" y="80"/><use href="#h2" y="62"/><use href="#t-ai" y="36"/></svg>
+</div>
+<h1 class="post__title">ASR (Automatic Speech Recognition) Research/Test</h1>
+<p class="post__meta">
+<a href="/writing/ai/">AI</a>
+<span class="post__date">18 August 2024</span><span>6 min</span><span>2 pictures</span><span>7 pieces of code</span>
+</p>
+</header>
+<div class="post-grid">
+<article>
+<details class="toc-mobile needs-js" data-toc-mobile>
+<summary>On this page</summary>
+<nav class="toc" data-toc-target aria-label="On this page"></nav>
+</details><figure class="post__hero">
+<img src="/images/sized/720/post-9/nvidia_board.png.webp" srcset="/images/sized/320/post-9/nvidia_board.png.webp 320w, /images/sized/720/post-9/nvidia_board.png.webp 716w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="716" height="693" alt="ASR (Automatic Speech Recognition) Research/Test" loading="eager" fetchpriority="high" decoding="async">
+</figure>
+<div class="prose" id="post-body">
+<p>This is my first time getting into the application side of artificial intelligence, I have been researching/learning about machine learning so far, it was mostly related to data science and the theoretical part, now I had a chance to test some real stuff on real hardware and it is exciting. First of all, I tried to understand what Hugging Face is and when I browsed through pages and tabs of it I really got excited because there is a lot of stuff that is open sourced and if I have the hardware to test them I have a chance to apply them according to my need and this is really powerful, and how lucky we are to live in this era, it is full of opportunities.</p>
+<h2 id="some-sources">Some Sources</h2>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Speech-to-Text Guide</td>
+<td><a href="https://platform.openai.com/docs/guides/speech-to-text">OpenAI Docs</a></td>
+</tr>
+<tr>
+<td>Colab Notebook</td>
+<td><a href="https://colab.research.google.com/drive/1Z3uNwqxl3r3UpMhCUwAMo3zXZtOETaT2?usp=sharing&amp;authuser=3#scrollTo=o80fU1RwFXC5">Colab Example</a></td>
+</tr>
+<tr>
+<td>Whisper Model on Hugging Face</td>
+<td><a href="https://huggingface.co/openai/whisper-large-v3">Whisper v3</a></td>
+</tr>
+<tr>
+<td>Transformers Speech-to-Text Guide</td>
+<td><a href="https://huggingface.co/docs/transformers/model_doc/speech_to_text">Transformers Docs</a></td>
+</tr>
+<tr>
+<td>Transformers Installation Guide</td>
+<td><a href="https://huggingface.co/docs/transformers/installation">Transformers Install</a></td>
+</tr>
+<tr>
+<td>Vosk Speech Models</td>
+<td><a href="https://alphacephei.com/vosk/models">Vosk Models</a></td>
+</tr>
+<tr>
+<td>Movie Sound Clips</td>
+<td><a href="http://www.moviesoundclips.net/">Sound Clips</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparison-of-pytorch-vs-tensorflow">Comparison of PyTorch vs. TensorFlow</h2>
+<div style="overflow-x:auto;">
+<table>
+<thead>
+<tr>
+<th>Feature/Aspect</th>
+<th>PyTorch</th>
+<th>TensorFlow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ease of Use</strong></td>
+<td>Flexible, beginner-friendly</td>
+<td>Steeper learning curve, harder for beginners</td>
+</tr>
+<tr>
+<td><strong>Community Support</strong></td>
+<td>Strong support from Facebook and open-source community</td>
+<td>Active community, extensive resources</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>Seamless with Python, dynamic graph construction</td>
+<td>Keras integration as a high-level API</td>
+</tr>
+<tr>
+<td><strong>Production Deployment</strong></td>
+<td>Improving with tools like TorchServe and ONNX</td>
+<td>Strong support with tools like TensorFlow Lite, TensorFlow.js</td>
+</tr>
+<tr>
+<td><strong>Debugging</strong></td>
+<td>Easier due to dynamic graph construction</td>
+<td>More abstract, higher-level API might make debugging harder</td>
+</tr>
+<tr>
+<td><strong>Ecosystem</strong></td>
+<td>Popular, growing rapidly</td>
+<td>Well-established, broader ecosystem</td>
+</tr>
+<tr>
+<td><strong>Summary</strong></td>
+<td>Great for experimentation and Python-based robotics</td>
+<td>Strong for production, broader toolset</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="image-container" style="text-align: center;">
+<img loading="lazy" decoding="async" src="/images/post-9/nvidia_jetson_orin_nx.webp" srcset="/images/sized/720/post-9/nvidia_jetson_orin_nx.webp.webp 666w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="1150" height="550" alt="nvidia_jetson_orin_nx" />
+</div>
+<p>After providing you some sources that I use/d and giving some comparison about PyTorch vs TensorFlow now let’s do some local installation and some tests, btw I used the Jetson Orin NX 8 GB version for my tests. <code class="language-plaintext highlighter-rouge">Up to 70 TOPS, designed for AI and edge applications with a focus on efficiency and low power consumption.</code></p>
+<h2 id="how-to-use">How to Use</h2>
+<ol>
+<li>git clone https://github.com/yavuzCodiin/asr_vosk_test.git</li>
+<li>cd asr_vosk_test</li>
+<li>python -m venv virtual_env &amp;&amp; virtual_env/Scripts/activate</li>
+<li>cd scripts</li>
+<li>python asr_vosk.py</li>
+</ol>
+<h2 id="installation--test">Installation &amp; Test</h2>
+<p>I had some problems with TensorFlow while installing, I think version problems mostly, and although I used venv I still got them so I decided to use PyTorch.</p>
+<ul>
+<li>First I upgraded pip with
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python.exe -m pip install --upgrade pip
+</code></pre></div>    </div>
+</li>
+<li>Then I also installed transformers with PyTorch.
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip install 'transformers[torch]'
+</code></pre></div>    </div>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip install requests ffmpeg ffmpeg-python
+pip install pynput sounddevice scipy
+</code></pre></div>    </div>
+</li>
+</ul>
+<p>Transformers is an important library developed by 🤗 that provides access to pre-trained transformer models and tools, it is a tool for communication between open source libraries from 🤗.</p>
+<p>A virtual environment is the safest and clearest one for different version libraries.</p>
+<h3 id="virtual-environment">Virtual environment</h3>
+<ul>
+<li>First of all check =&gt; <code class="language-plaintext highlighter-rouge">python --version</code> (The venv module is included with Python 3.3 and later)
+<ul>
+<li>If it is installed navigate to project directory =&gt; <code class="language-plaintext highlighter-rouge">mkdir my_project</code> &amp; <code class="language-plaintext highlighter-rouge">cd my_project</code></li>
+<li>Create virtual environment =&gt; <code class="language-plaintext highlighter-rouge">python -m venv &lt;virtual environment name&gt;</code></li>
+</ul>
+</li>
+<li>
+<p>Activate venv with =&gt; <code class="language-plaintext highlighter-rouge">.env/Scripts/activate</code></p>
+</li>
+<li>Deactivate venv with =&gt; <code class="language-plaintext highlighter-rouge">deactivate</code></li>
+</ul>
+<h3 id="ffmpeg-installationconfiguration">ffmpeg installation/configuration</h3>
+<p>The ffmpeg Python package I installed is not the same as the FFmpeg tool required for processing audio files and on Windows I don’t have it.</p>
+<blockquote>
+<p>The ffmpeg Python package I installed is not the same as the FFmpeg tool required
+for processing audio files. On Windows, I don’t have the FFmpeg tool installed, so I researched a little and found some sources about it.</p>
+</blockquote>
+<ul>
+<li>
+<p><a href="https://www.wikihow.com/Install-FFmpeg-on-Windows">How to install FFmpeg on Windows Step-by-Step Guide</a></p>
+</li>
+<li><a href="https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z">ffmpeg installation</a>
+<ul>
+<li>
+<p>First I installed release build full and extracted it under C:\ffmpeg\</p>
+</li>
+<li>
+<p>After that I added this file’s bin C:\ffmpeg\bin to system variables path part, saved it then restarted my terminal</p>
+</li>
+</ul>
+</li>
+<li>
+<p>When I checked ffmpeg -version with this, I found that it is now installed. However another issue came up which is I am working inside virtual environment .env so it is not seen and I need to do something so that .env will see ffmpeg is installed.</p>
+<ul>
+<li>with this you can solve that problem =&gt; <code class="language-plaintext highlighter-rouge">$env:Path += ";C:\ffmpeg\bin”</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="additional-sources">Additional Sources</h2>
+<table>
+<thead>
+<tr>
+<th>Description</th>
+<th>Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA NeMo ASR Introduction</td>
+<td><a href="https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/intro.html">NVIDIA NeMo ASR Guide</a></td>
+</tr>
+<tr>
+<td>Real-Time ASR Demo Video</td>
+<td><a href="https://player.vimeo.com/video/840442741">Vimeo ASR Demo</a></td>
+</tr>
+<tr>
+<td>Real-Time Speech Transcription Notebook</td>
+<td><a href="https://github.com/jarvisx17/ASR/blob/main/Real_Time_Speech_Transcription_Gradio_ASR_Python_App.ipynb">ASR Gradio Python App</a></td>
+</tr>
+<tr>
+<td>Google Cloud Vertex AI Speech-to-Text</td>
+<td><a href="https://console.cloud.google.com/vertex-ai/generative/speech/speech-to-text">Google Cloud Speech-to-Text</a></td>
+</tr>
+<tr>
+<td>Python Curses How-To Guide</td>
+<td><a href="https://docs.python.org/3/howto/curses.html">Python Curses Guide</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="fetch-models-to-use-offline-">Fetch models to use offline 🤗</h2>
+<p>You can find dozens of libraries in the Open Source ecosystem in 🤗. You can download files in three ways:</p>
+<ul>
+<li>By directly downloading them from model page</li>
+</ul>
+<div class="image-container" style="text-align: center;">
+<img loading="lazy" decoding="async" src="/images/post-9/direct_download.webp" srcset="/images/sized/1440/post-9/direct_download.webp.webp 1429w, /images/sized/720/post-9/direct_download.webp.webp 720w" sizes="(max-width: 1023px) calc(100vw - 40px), 720px" width="1429" height="435" alt="direct_download" />
+</div>
+<ul>
+<li>
+<p>By using <a href="https://huggingface.co/docs/transformers/main/en/main_classes/model#transformers.PreTrainedModel.from_pretrained">PreTrainedModel.from_pretrained()</a> &amp; <a href="https://huggingface.co/docs/transformers/main/en/main_classes/model#transformers.PreTrainedModel.save_pretrained">PreTrainedModel.save_pretrained()</a></p>
+<ul>
+<li>
+<p>Download files with <a href="https://huggingface.co/docs/transformers/main/en/main_classes/model#transformers.PreTrainedModel.from_pretrained">PreTrainedModel.from_pretrained()</a>:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>from transformers import AutoModelForCTC, AutoProcessor
+
+model = AutoModelForCTC.from_pretrained("facebook/wav2vec2-large-960h")
+processor = AutoProcessor.from_pretrained("facebook/wav2vec2-large-960h")
+</code></pre></div>        </div>
+</li>
+</ul>
+</li>
+<li>
+<p>Download files by using <a href="https://github.com/huggingface/huggingface_hub/tree/main/src/huggingface_hub">huggingface_hub</a> library:</p>
+<ul>
+<li>Install library
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python -m pip install huggingface_hub
+</code></pre></div>        </div>
+</li>
+<li>By using the <code class="language-plaintext highlighter-rouge">hf_hub_download</code> function I can download a file to a specific path:
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>from huggingface_hub import hf_hub_download
+
+hf_hub_download(repo_id="bigscience/T0_3B", filename="config.json", cache_dir="./your/path/bigscience_t0")
+</code></pre></div>        </div>
+<p>Once the file is downloaded and stored in the local cache, specify its local path to load and utilize it accordingly.</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="testing-asr-model-on-nvidia-jetson-orin-nx-8-gb">Testing ASR model on Nvidia Jetson Orin NX 8 GB</h2>
+<p>First of all you need to download the ASR model from Alpha Cephei’s website. You can find the models from <a href="https://alphacephei.com/vosk/models">here</a>.</p>
+<h3 id="test-script-that-i-wrote-for-vosk-model-small-en-us-015">Test Script that I wrote for “vosk-model-small-en-us-0.15”</h3>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>import sys
+import sounddevice as sd
+import queue
+import vosk
+import json
+import curses
+import textwrap
+import shutil
+
+print("Python executable:", sys.executable)
+
+# Define the model path
+model_path = "vosk-model-small-en-us-0.15"
+
+# Initialize the Vosk model
+model = vosk.Model(model_path)
+q = queue.Queue()
+
+def callback(indata, frames, time, status):
+    """
+    Callback function for the audio input stream.
+
+    This function is called by the sounddevice library whenever new audio data is available. 
+    It places the audio data into a queue for processing.
+
+    Parameters
+    ----------
+    indata : numpy.ndarray
+        The recorded audio data.
+    frames : int
+        The number of frames of audio data.
+    time : CData
+        A structure containing timestamp information.
+    status : sounddevice.CallbackFlags
+        The status of the audio input stream.
+
+    Returns
+    -------
+    None
+    """
+    if status:
+        print(status, file=sys.stderr)
+    q.put(bytes(indata))
+
+def main(stdscr):
+    """
+    Main function to capture audio input, recognize speech using Vosk, and display the results in real-time.
+
+    This function configures the audio input stream, initializes the Vosk speech recognizer, 
+    and updates the terminal display with recognized text.
+
+    Parameters
+    ----------
+    stdscr : _curses.window
+        The curses window object representing the terminal screen.
+
+    Returns
+    -------
+    None
+    """
+    # Clear screen
+    stdscr.clear()
+    
+    # Configure the audio input
+    with sd.RawInputStream(samplerate=16000, blocksize=8000, dtype='int16',
+                          channels=1, callback=callback):
+        stdscr.addstr(0, 0, '#' * 80)
+        stdscr.addstr(1, 0, 'Press Ctrl+C to stop the recording')
+        stdscr.addstr(2, 0, '#' * 80)
+        stdscr.refresh()
+
+        rec = vosk.KaldiRecognizer(model, 16000)
+        full_text = ""
+
+        try:
+            while True:
+                data = q.get()
+                if rec.AcceptWaveform(data):
+                    result = rec.Result()
+                    final_text = json.loads(result)['text']
+                    if final_text:
+                        full_text += " " + final_text.strip()
+                else:
+                    # Optionally handle partial results here
+                    partial_result = rec.PartialResult()
+                    partial_text = json.loads(partial_result)['partial']
+                    if partial_text:
+                        display_text = full_text + " " + partial_text
+                        # Get the width of the terminal
+                        width = shutil.get_terminal_size().columns
+                        # Wrap the text
+                        wrapped_text = textwrap.wrap(display_text.strip(), width)
+                        stdscr.clear()
+                        stdscr.addstr(0, 0, '#' * 80)
+                        stdscr.addstr(1, 0, 'Press Ctrl+C to stop the recording')
+                        stdscr.addstr(2, 0, '#' * 80)
+                        for i, line in enumerate(wrapped_text):
+                            stdscr.addstr(3 + i, 0, line)
+                        stdscr.refresh()
+        except KeyboardInterrupt:
+            stdscr.addstr(3 + len(wrapped_text), 0, "\nRecording stopped by user")
+            stdscr.refresh()
+            stdscr.getch()
+
+if __name__ == "__main__":
+    curses.wrapper(main)
+
+</code></pre></div></div>
+<h4 id="you-can-check-the-other-two-scripts-with-2-different-models-meta-wav2vec2--whisper_small-from-my-github-repo-under-the-scripts-folder--link">You can check the other two scripts with 2 different models (Meta Wav2vec2 &amp; whisper_small) from my GitHub repo under the scripts folder =&gt; <a href="https://github.com/yavuzCodiin/asr_vosk_test">link</a></h4>
+<h3 id="output-vosk-on-jetson-orin-nx-8-gb">Output (Vosk on Jetson Orin NX 8 GB)</h3>
+<div class="video-container">
+<video src="/images/post-9/asr_voskrealtime_test.mp4" controls="" preload="metadata"></video>
+</div>
+<p><strong>Connect with me across the web, you can explore my digital world through the link below, including more articles, projects, and personal interests.</strong></p>
+<p><a href="https://linktr.ee/yavuzertugrul">yavuzertugrul | Twitter, Instagram | Linktree</a></p>
+</div>
+<aside class="done" data-done="ai 3 3 2 1 1 magenta yellow 1239 2 7" data-slug="asr-research-test" hidden>
+<svg class="bot" viewBox="0 0 100 120" style="--c:var(--magenta);--d:var(--yellow)" aria-hidden="true" focusable="false"><use href="#a1" y="68"/><use href="#b3"/><g><use href="#k4" x="30" y="86"/></g><g fill="var(--d)"><use href="#k2" x="30" y="74"/><use href="#k2" x="50" y="74"/></g><g><use href="#k4" x="30" y="62"/></g><use href="#d1" x="50" y="80"/><use href="#h2" y="62"/><use href="#t-ai" y="36"/></svg>
+<p><span data-done-say></span> <a href="/play/#shelf">See your shelf</a></p>
+</aside>
+</article>
+<aside class="toc-rail">
+<div class="kit" data-kit data-slug="asr-research-test">
+<div class="kit__bot"><svg class="bot kit__svg" viewBox="0 0 100 120" style="--c:var(--magenta);--d:var(--yellow)" aria-hidden="true" focusable="false"><g data-part><use href="#b3"/></g><g data-part><use href="#k4" x="30" y="86"/></g><g data-part fill="var(--d)"><use href="#k2" x="30" y="74"/><use href="#k2" x="50" y="74"/></g><g data-part><use href="#k4" x="30" y="62"/></g><g data-part><use href="#a1" y="68"/></g><g data-part><use href="#d1" x="50" y="80"/></g><g data-part><use href="#h2" y="62"/></g>
+<g data-part><use href="#t-ai" y="36"/></g></svg>
+</div>
+<p class="kit__say" data-kit-say>This robot is built from the text: 1239 words, 2 pictures, 7 pieces of code. Read on and it comes together.</p>
+</div>
+<nav class="toc" data-toc-target aria-label="On this page"></nav>
+</aside>
+</div>
+<nav class="near" aria-label="Neighbours">
+<a class="near__one c-sky" href="/spirited-away" rel="prev"><small lang="en">Before this</small>Spirited Away</a>
+<a class="near__one near__one--next c-purple" href="/find-or-make" rel="next"><small lang="en">After this</small>Find or Make</a>
+</nav>
+</main>
+<footer class="site-foot">
+<div class="site-foot__row">
+<div>
+<p><span data-asked>No cookies and no tracking on this site; everything it shows comes from its own address.</span>
+</p>
+</div>
+<div class="site-foot__links">
+<a href="https://github.com/yavuzCodiin" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/yavuzertugrul/" rel="noopener">LinkedIn</a>
+<a href="https://medium.com/@yavuzertugrul" rel="noopener">Medium</a>
+<a href="/contact/">Email</a>
+<a href="/atom.xml">RSS</a>
+<a href="/privacy/">Privacy</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<nav class="dock" aria-label="Main (small screens)">
+<a class="c-yellow" href="/">Home</a>
+<a class="c-orange" href="/writing/" aria-current="page">Writing</a>
+<a class="c-magenta" href="/sketches/">Sketches</a>
+<a class="c-purple dock--more" href="/bookshelf/">Bookshelf</a>
+<a class="c-blue dock--more" href="/gallery/">Gallery</a>
+<a class="c-sky" href="/play/">Play</a>
+<a class="c-teal dock--more" href="/cv/">CV</a>
+<a class="c-lime dock--more" href="/about/">About</a>
+<a class="c-white dock--more" href="/whoami/">Whoami</a>
+<a class="c-tan dock--more" href="/contact/">Contact</a>
+<button type="button" class="dock__all" popovertarget="site-menu" aria-label="All pages">All</button>
+</nav>
+<div class="menu" id="site-menu" popover>
+<nav class="tower" aria-label="All pages">
+<a class="c-yellow" style="--i:0" href="/">Home</a>
+<a class="c-orange" style="--i:1" href="/writing/" aria-current="page">Writing</a>
+<a class="c-magenta" style="--i:2" href="/sketches/">Sketches</a>
+<a class="c-purple" style="--i:3" href="/bookshelf/">Bookshelf</a>
+<a class="c-blue" style="--i:4" href="/gallery/">Gallery</a>
+<a class="c-sky" style="--i:5" href="/play/">Play</a>
+<a class="c-teal" style="--i:6" href="/cv/">CV</a>
+<a class="c-lime" style="--i:7" href="/about/">About</a>
+<a class="c-white" style="--i:8" href="/whoami/">Whoami</a>
+<a class="c-tan" style="--i:9" href="/contact/">Contact</a>
+</nav>
+<div class="desk">
+<div class="desk__row needs-js">
+<button type="button" class="desk__btn" data-search-open aria-label="Search" title="Search (press /)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+<button type="button" class="desk__btn theme-toggle" data-theme-toggle aria-label="Switch to the day shift" title="Switch to the day shift">
+<svg class="is-moon" width="26" height="26" aria-hidden="true"><use href="#i-moon"/></svg>
+<svg class="is-sun" width="26" height="26" aria-hidden="true"><use href="#i-sun"/></svg>
+</button>
+<button type="button" class="estop" data-stop aria-pressed="false" aria-label="Stop all motion" title="Stop all motion"><i></i></button>
+</div>
+</div>
+<div class="menu__links">
+<a href="https://github.com/yavuzCodiin" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/yavuzertugrul/" rel="noopener">LinkedIn</a>
+<a href="https://medium.com/@yavuzertugrul" rel="noopener">Medium</a>
+</div>
+</div>
+<dialog class="finder" id="search-dialog" aria-label="Search">
+<form class="finder__field" method="dialog">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+<input type="search" id="search-input" placeholder="Posts, notes, sketches" aria-label="Search posts, notes and sketches" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+<button class="tag" value="close">Close</button>
+</form>
+<div class="finder__results" id="search-results" role="listbox" aria-label="Results"></div>
+</dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Full size picture">
+<div class="lightbox__stage" data-stage><img id="lightbox-img" src="data:," alt="" hidden><canvas id="lightbox-bricks" hidden></canvas></div>
+<div class="lightbox__bar">
+<button type="button" class="desk__btn" data-step="-1" aria-label="Previous picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></button>
+<button type="button" class="desk__btn" data-step="1" aria-label="Next picture"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+<span class="lightbox__say" id="lightbox-say"></span>
+<button type="button" class="desk__btn" data-zoom="-1" aria-label="Zoom out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+<button type="button" class="desk__btn" data-zoom="1" aria-label="Zoom in"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+<button type="button" class="desk__btn lightbox__build" data-build hidden>Build it in bricks</button>
+<button type="button" class="desk__btn" data-lightbox-close aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+</div>
+</dialog>
+</body>
+</html>
